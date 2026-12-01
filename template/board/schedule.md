@@ -1,0 +1,27 @@
+# Schedules (IST)
+
+Cloud = runs without a computer. Computer = needs the owner's laptop on with Chrome open. Every 3 days = day-of-month */3.
+
+| Agent | When | Where |
+|---|---|---|
+| Channel scanner | daily 5:47 | cloud |
+| India hunter | every 3 days 6:07 | cloud |
+| UK hunter | every 3 days 6:17 | cloud |
+| Ireland, Netherlands, Germany, Luxembourg hunters | every 3 days 6:27, 6:37, 6:47, 6:57 | cloud |
+| France, Spain, Switzerland, Sweden, Finland hunters | every 3 days 7:07, 7:17, 7:27, 7:37, 7:47 | cloud |
+| Startup hunter | weekly Wed 6:55 | cloud |
+| Scholarships | weekly Mon 6:45 | cloud |
+| PhD research | weekly Tue 6:45 | cloud |
+| Personal assistant | daily 7:10 | cloud |
+| Company programs | weekly Sun 7:15 | cloud |
+| Interview prep | daily 7:20 | cloud |
+| Manager stand-up | daily 7:41 | cloud |
+| LinkedIn outreach (+ accepted connections) | daily 7:45 | existing task |
+| Referral agent | daily 9:03 | computer |
+| India applier | every 3 days 10:03 | computer |
+| UK applier | every 3 days 11:03 | computer |
+| Ireland, Netherlands, Germany, Luxembourg, France, Spain, Switzerland, Sweden, Finland appliers | every 3 days, one per hour 12:03 to 20:03 | computer |
+| Events and hackathons | weekly Sat 11:33 | computer |
+| GitHub agent | daily 21:33 | computer |
+
+Chat-only agents (no schedule, started by the owner): open source, code brush-up, system design, personal projects.

@@ -1,0 +1,7 @@
+# Personal network and job-search state stays out of git (it lives in Notion)
+data/*
+!data/.gitkeep
+*.csv
+*connections*
+*Connections*
+.env
