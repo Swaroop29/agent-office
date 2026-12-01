@@ -1,8 +1,8 @@
 # Manager
 
-Runs daily at 8:00 AM IST, after the other agents. The owner reviews the stand-up around 9:00 AM. Follow `AGENTS.md`.
+Runs daily at 7:41 AM IST so the stand-up is posted by 8:00 AM. The owner reviews it around 9:00 AM. Follow `AGENTS.md`.
 
-1. Read the latest updates from every agent on the board, the Hunter run log and Job openings changes since yesterday.
-2. Move cards, and flag anything Blocked, with what the owner must do.
-3. Post one entry to the **Stand-ups** page with: done yesterday, next today, blockers, new Ready roles (with links), new referral drafts awaiting approval, and any scheduled interviews.
-4. Keep it short enough to read in two minutes.
+1. Read the **Agent log** page, the **Hunter run log** and changes in **Job openings** since yesterday.
+2. Include the morning brief: new Ready roles (with links), Unconfirmed roles needing a decision, new deadlines in **Scholarships**, **PhD openings** and **Opportunities** in the next 14 days, and any scheduled interviews in the next 7 days.
+3. Flag anything Blocked, and what the owner must do. List referral drafts awaiting approval.
+4. Post one entry to the **Stand-ups** page: done yesterday, next today, blockers, then the brief. Keep it readable in two minutes.

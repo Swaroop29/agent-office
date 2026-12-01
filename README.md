@@ -11,7 +11,7 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 | `AGENTS.md` | Shared rules every agent follows (read this first) |
 | `CLAUDE.md` | One line pointing Claude at `AGENTS.md` |
 | `agents/` | One self-contained instruction file per agent |
-| `board/` | Notion board layout and status values |
+| `board/` | Notion board layout, status values and the schedule |
 | `profile/PROFILE.md` | Public career facts used for fit scoring and applications |
 | `runners/` | Thin per-product wrappers that say "read `agents/X.md` and follow it" |
 | `data/` | Local scratch only; git-ignored, never committed |

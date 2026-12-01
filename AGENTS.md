@@ -5,6 +5,7 @@ These rules apply to every file in `agents/`. They are the same whichever AI pro
 ## Memory and state
 - Every run starts with no memory. All state lives in Notion: the tables **Job openings** and **Connections**, and the pages **Hunter run log** and **Stand-ups**. Create a missing table or page rather than failing.
 - Find Notion tables by name, never by a hard-coded ID.
+- Other tables: **Scholarships**, **PhD openings**, **Opportunities**. Append one line per run to the page **Agent log** (date, agent, what was done, blockers); the manager reads it.
 - Never write personal data, connection data or run logs into this repo.
 
 ## Safety
