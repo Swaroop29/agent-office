@@ -21,7 +21,7 @@ The location or sponsorship factor of the fit score is decided here. A role scor
 
 ## Sources
 Search all of these every run and combine the results (dedupe by Link):
-1. Company careers pages of the **Target companies** table for this country (and Global ones), highest Priority first. Update Last checked.
+1. Company careers pages of the **Target companies** table: rows for this country, Global rows, and the UK rows (the base list for all European countries; look for their roles in COUNTRY), highest Priority first. Update Last checked.
 2. Job-board connectors: Indeed and Firecrawl search.
 3. Public web search, including Google Jobs style queries.
 4. LinkedIn Jobs, Wellfound, Glassdoor: try the public search pages with Firecrawl scrape, and where that is blocked or empty use the Apify job scrapers for these boards (watch the free credits; keep each call small). If a board stays blocked, say so in the log and move on. The applier browses these boards in the owner's signed-in Chrome as a second route.
