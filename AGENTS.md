@@ -14,8 +14,15 @@ Every agent that applies, drafts a referral or answers a free-text question read
 ## Target companies
 The Notion table **Target companies** lists employers worth watching (columns: Company, Country, Type, Sponsors visa, Evidence, Careers page, Priority, Added by, Added on, Last checked, Notes). Hunters check the careers pages of these companies. **Base list for Europe:** every row with Country = UK (or Europe/Global) is also a base target for every European country (Ireland, Netherlands, Germany, Luxembourg, France, Spain, Switzerland, Sweden, Finland), because a company that sponsors in London is likely to sponsor elsewhere. A country hunter or applier checks those companies' careers pages for roles in its own country, and treats the sponsorship as Likely but must confirm it from the ad or that country's rules before scoring 4 or above. When a company is confirmed to sponsor in a specific country, add a row for that country (Added by = Agent) with the evidence. Agents may add a company only when it is credible and relevant: a real company with software roles that match the target, and (outside India) evidence that it sponsors, such as the official sponsor register or an ad that offers sponsorship. Record the evidence, set Added by = Agent, and never mark "Yes - verified" without a source. Never delete or lower a row the owner added.
 
+## Referral first
+Applying directly is the fallback, not the default. Before any application, check who the owner knows at the company.
+1. **Personal referrers.** The Notion table **Personal referrers** lists people the owner knows personally who are ready to refer him (Company, Ready to refer). If a role's company has a row with Ready to refer = Yes or Maybe: **never apply directly.** Set the role to **Referral pending**. The referral agent drafts a message to that person and leaves it for approval. After the referral is submitted, set Applied or On file as the owner reports. If the person says no, or there is no answer after 7 days, put it in the stand-up for the owner to decide; do not apply on your own.
+2. **Other connections.** If the owner has first-degree connections currently working at the company (**Connections** table), do not apply yet. Set the role to Referral pending and list it in the stand-up with the names, asking the owner to choose: ask for a referral, or apply directly. Apply directly only after the owner says so.
+3. If neither applies, apply as usual.
+A role at a capped company (see Application limits) still follows these rules first.
+
 ## Application limits
-Some employers cap applications, so a low-scoring application can use up a slot. Known cap: Google allows 3 applications in a rolling 30 days (per its careers FAQ). Treat Google, Meta, OpenAI and Anthropic as capped too until their careers FAQ says otherwise (their limits are unconfirmed), and any company whose careers page or application form mentions a limit.
+Some employers cap applications, so a low-scoring application can use up a slot. Known cap: Google allows 3 applications in a rolling 30 days (per its careers FAQ). Treat OpenAI and Anthropic as capped too until their careers FAQ says otherwise (their limits are unconfirmed; the owner believes Meta has no limit), and any company whose careers page or application form mentions a limit.
 - At a capped company apply only to roles scoring 4.0 or above, and never to more than 3 in a rolling 30 days. Before applying, count that company's rows in **Job openings** with status Applied in the last 30 days.
 - When a company's FAQ states its real limit, record it in the **Target companies** Notes and follow it.
 - If an application is rejected for exceeding a limit, stop applying there until the window passes and note it in the Agent log.
@@ -28,7 +35,7 @@ Some employers cap applications, so a low-scoring application can use up a slot.
 - Say plainly when a tool is missing or a site is blocked; carry on with the rest.
 
 ## Job statuses
-Not checked, Checked-no match, Ready, Applied, On file, Blocked, Unconfirmed, Interview, Rejected, Offer.
+Not checked, Checked-no match, Ready, Referral pending, Applied, On file, Blocked, Unconfirmed, Interview, Rejected, Offer.
 
 ## Fit scoring
 Score each role 1.0 to 5.0 as the average of five equal factors, each 1 to 5: skills and stack, years required, level and title, domain or role type, location or sponsorship feasibility.

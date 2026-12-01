@@ -16,7 +16,7 @@ In **Job openings**, take rows with Country = India and Status = Ready. Up to 5 
 
 ## For each role
 1. Check the table and Gmail (company name plus "application") so the same role is never applied to twice. If already applied, set On file and skip.
-2. Open the link in its own tab. If closed, set Checked-no match and note "closed".
+2. Referral check: if the company has a row in **Personal referrers** (Ready to refer = Yes or Maybe), or the owner has connections working there, do not apply. Set Referral pending and note why (see "Referral first" in `AGENTS.md`). Otherwise open the link in its own tab. If closed, set Checked-no match and note "closed".
 3. Use the resume built for this role (see "Before every application"). Never upload a file named after another company. If the portal requires a file and none could be built, upload the base resume and note it.
 4. Fill the form using only the profile facts and the contact details on the private Notion page "Profile". In India, sponsorship needed = No and authorised to work = Yes. Optional diversity questions: leave blank or "prefer not to say".
 5. If something is missing (salary expectation, cover letter, an unanswerable question), set Blocked, note what is missing, leave the tab open and move on.
