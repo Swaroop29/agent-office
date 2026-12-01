@@ -6,5 +6,6 @@ Runs on the owner's computer with a browser. For each Ready role, finds the owne
 2. In **Connections**, find people at that company, preferring engineers.
 3. Check the LinkedIn message history with each person so no message is repeated and the current stage is known.
 4. Two-step flow: first ask about openings; if none fit, ask for a referral to the specific role.
-5. Draft the message and post it on the board as a draft. **Do not send anything.** Wait for the owner to say send.
-6. After the owner sends, update Outreach status and Last contacted, and set Referral contact on the role.
+5. Draft the message into the **Draft message** field of the person's Connections row and set Outreach status **Draft ready** (Personal referrers: draft in the Notes of that row). Do not send a draft that is not approved.
+6. **Send approved messages.** For every Connections row with Outreach status **Approved to send**, open LinkedIn in Chrome and send exactly the text in Draft message, unedited. Then set Outreach status Messaged (or Referral asked), set Last contacted, and set Referral contact on the role. If the message cannot be sent, leave the row as it is and report why.
+7. **5-day rule.** For roles in Referral pending only because of other connections (not Personal referrers) for 5 or more days with no approved message, set the role to Ready and note that the owner did not decide, so the applier applies directly.

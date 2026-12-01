@@ -17,7 +17,7 @@ The Notion table **Target companies** lists employers worth watching (columns: C
 ## Referral first
 Applying directly is the fallback, not the default. Before any application, check who the owner knows at the company.
 1. **Personal referrers.** The Notion table **Personal referrers** lists people the owner knows personally who are ready to refer him (Company, Ready to refer). If a role's company has a row with Ready to refer = Yes or Maybe: **never apply directly.** Set the role to **Referral pending**. The referral agent drafts a message to that person and leaves it for approval. After the referral is submitted, set Applied or On file as the owner reports. If the person says no, or there is no answer after 7 days, put it in the stand-up for the owner to decide; do not apply on your own.
-2. **Other connections.** If the owner has first-degree connections currently working at the company (**Connections** table), do not apply yet. Set the role to Referral pending and list it in the stand-up with the names, asking the owner to choose: ask for a referral, or apply directly. Apply directly only after the owner says so.
+2. **Other connections.** If the owner has first-degree connections currently working at the company (**Connections** table), do not apply yet. Set the role to Referral pending, note the date, and list it in the stand-up with the names so the owner can approve a referral message (see Messages) or apply directly. If the owner has not decided **5 days** after the role became Referral pending, apply directly without asking. This 5-day rule is only for other connections, never for Personal referrers.
 3. If neither applies, apply as usual.
 A role at a capped company (see Application limits) still follows these rules first.
 
@@ -46,8 +46,9 @@ Score each role 1.0 to 5.0 as the average of five equal factors, each 1 to 5: sk
 - Never inflate a score.
 
 ## Messages
-- Only the LinkedIn outreach agent sends messages on its own, from fixed templates.
-- Every referral message is drafted and left for approval. Nothing is sent until the owner says send.
+- The LinkedIn outreach agent sends its fixed-template messages on its own.
+- Every referral message is drafted first (written into the **Draft message** field of the person's **Connections** row, Outreach status **Draft ready**) and listed in the stand-up. The owner approves once by setting Outreach status to **Approved to send** in Notion. Scheduled agents cannot read chat, so Notion is the only valid approval.
+- An agent sends a message only when the row says Approved to send, and sends exactly the text in Draft message, unedited. After sending it sets Outreach status Messaged (or Referral asked) and Last contacted. Never send for any other status. Approval covers that one message only; any follow-up is drafted and approved again.
 
 ## Reporting
 Finish every run with a short report: what was done, what is next, and anything blocked. Never say something is done until it is verified.
