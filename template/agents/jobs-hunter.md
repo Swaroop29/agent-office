@@ -7,6 +7,7 @@ Runs every 3 days, one scheduled task per country. The task prompt names the cou
 No browser. Use web search and page fetch, job-board tools (Indeed, Firecrawl), Gmail (read-only) and Notion. Use Apify only as a last resort.
 
 ## Target
+Board hygiene (see `AGENTS.md`): do not save roles needing more than 3 years' minimum experience or scoring below 2.0.
 SDE 1, Software Engineer, Backend Engineer, SRE, Platform or Cloud Engineer, early-career or graduate roles, 0 to 3 years' experience, in COUNTRY, English as the working language. Skip senior roles (Senior, Staff, Lead, 4+ years), staffing agencies, unpaid roles, defence or clearance roles, and employers the owner wants excluded (list them here).
 
 ## Sponsorship (the owner needs visa sponsorship outside India)

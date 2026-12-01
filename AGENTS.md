@@ -35,7 +35,8 @@ Some employers cap applications, so a low-scoring application can use up a slot.
 - Say plainly when a tool is missing or a site is blocked; carry on with the rest.
 
 ## Job statuses
-Not checked, Checked-no match, Ready, Referral pending, Applied, On file, Blocked, Unconfirmed, Interview, Rejected, Offer.
+Not checked, Checked-no match, Ready, Referral pending, Applied, On file, Blocked, Unconfirmed, Interview, Rejected, Offer, Archived.
+When a role becomes Referral pending, set **Referral pending since** to today; the 5-day rule counts from it.
 
 ## Fit scoring
 Score each role 1.0 to 5.0 as the average of five equal factors, each 1 to 5: skills and stack, years required, level and title, domain or role type, location or sponsorship feasibility.
@@ -44,6 +45,12 @@ Score each role 1.0 to 5.0 as the average of five equal factors, each 1 to 5: sk
 - "Unconfirmed" is only for an application that was submitted but could not be confirmed.
 - Any single factor at 1 means Checked-no match, whatever the average.
 - Never inflate a score.
+
+## Board hygiene
+Keep **Job openings** clean. There is no separate cleaner agent; the hunters filter at the source and the manager tidies daily.
+- **Hunters:** do not save a role that needs more than 3 years' minimum experience ("3+" and "2-4 years" are kept; "4+", "5+" and above are not) or that scores below 2.0. Roles scoring 2.0 to 2.9 are saved as Checked-no match.
+- **Manager, each run:** set Status **Archived** (never delete) on rows that are Not checked or Checked-no match and either require more than 3 years, score below 2.0, or are 2.0 to 2.9 and older than 14 days. Add the reason to Fit notes. Never touch Ready, Referral pending, Applied, On file, Blocked, Unconfirmed, Interview, Rejected or Offer. Archived rows stay so hunters do not re-add the same Link. Permanently delete Archived rows only after 30 days.
+- Log the number archived and the reasons in the stand-up.
 
 ## Messages
 - The LinkedIn outreach agent sends its fixed-template messages on its own.
