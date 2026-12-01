@@ -24,3 +24,6 @@ Name, Type (Hackathon, Event, Company program, Workshop, Open source), Organiser
 - **Hunter run log**: one line per hunter run (date, fetched, added, Ready, Unconfirmed).
 - **Stand-ups**: one entry per day from the manager.
 - **Profile** (private): contact details and anything not in `profile/PROFILE.md`.
+
+## Target companies
+Company (title), Country, Type (Big tech, Scale-up, Startup, Fintech, Other), Sponsors visa (Yes - verified, Likely, Unknown, No), Evidence, Careers page, Priority, Added by (Owner, Agent), Added on, Last checked, Notes.

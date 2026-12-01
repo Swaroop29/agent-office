@@ -19,6 +19,17 @@ The location or sponsorship factor of the fit score is decided here. A role scor
 - France: Talent Passport routes.
 - Spain, Switzerland, Sweden, Finland: national work or residence permits; check what the ad says.
 
+## Sources
+Search all of these every run and combine the results (dedupe by Link):
+1. Company careers pages of the **Target companies** table for this country (and Global ones), highest Priority first. Update Last checked.
+2. Job-board connectors: Indeed and Firecrawl search.
+3. Public web search, including Google Jobs style queries.
+4. LinkedIn Jobs, Wellfound, Glassdoor: try the public search pages with Firecrawl scrape, and where that is blocked or empty use the Apify job scrapers for these boards (watch the free credits; keep each call small). If a board stays blocked, say so in the log and move on. The applier browses these boards in the owner's signed-in Chrome as a second route.
+5. Gmail job alerts the owner already receives (read-only).
+
+## Adding companies
+When a role or source shows a credible, relevant employer that is not in **Target companies**, check it (official sponsor list or the ad for outside India) and add it as the rules in `AGENTS.md` describe.
+
 ## State
 Use the Notion table **Job openings** (Country = COUNTRY, or Europe for countries not in the list) and the page **Hunter run log**; read the log for the last run date of this country.
 - No previous run: fetch roles posted in the last 30 days.

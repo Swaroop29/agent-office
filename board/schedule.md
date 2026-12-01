@@ -9,6 +9,7 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 | UK hunter | every 3 days 6:17 | cloud |
 | Ireland, Netherlands, Germany, Luxembourg hunters | every 3 days 6:27, 6:37, 6:47, 6:57 | cloud |
 | France, Spain, Switzerland, Sweden, Finland hunters | every 3 days 7:07, 7:17, 7:27, 7:37, 7:47 | cloud |
+| Startup hunter | weekly Wed 6:55 | cloud |
 | Scholarships | weekly Mon 6:45 | cloud |
 | PhD research | weekly Tue 6:45 | cloud |
 | Personal assistant | daily 7:10 | cloud |
