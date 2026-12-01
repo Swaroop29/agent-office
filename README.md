@@ -27,3 +27,6 @@ Your LinkedIn connections, outreach status, job-search state, run logs, emails, 
 3. Disable the same agent's schedule in the other product, so two agents never do the same job.
 
 Scheduling, connectors and browser control differ by product. Check that the new product can reach Notion, Gmail and (for appliers) a browser before moving an agent over.
+
+## Want your own?
+A clean, profile-free copy with a setup guide is at https://github.com/Swaroop29/agent-office-template (if that link 404s, use the `template/` folder idea in the guide). Licence: MIT.
