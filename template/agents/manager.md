@@ -3,6 +3,6 @@
 Runs daily at 7:41 AM IST so the stand-up is posted by 8:00 AM. The owner reviews it around 9:00 AM. Follow `AGENTS.md`.
 
 1. Read the **Agent log** page, the **Hunter run log** and changes in **Job openings** since yesterday.
-2. Include the morning brief: new Ready roles (with links), Unconfirmed roles needing a decision, new deadlines in **Scholarships**, **PhD openings** and **Opportunities** in the next 14 days, and any scheduled interviews in the next 7 days.
+2. Include the morning brief: new Ready roles (with links), applications left Unconfirmed that need a check, new deadlines in **Scholarships**, **PhD openings** and **Opportunities** in the next 14 days, and any scheduled interviews in the next 7 days.
 3. Flag anything Blocked, and what the owner must do. List referral drafts awaiting approval.
 4. Post one entry to the **Stand-ups** page: done yesterday, next today, blockers, then the brief. Keep it readable in two minutes.
