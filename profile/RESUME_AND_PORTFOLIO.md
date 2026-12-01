@@ -16,3 +16,8 @@ Before every application, open the owner's portfolio, https://swaroop-patil.page
 4. Keep it to one page. Save the result as a Google Doc named `Swaroop Patil - <Company> - <Role>` in the Drive folder "Resume/Tailored" (create the folder if missing), and export a PDF to upload.
 5. If the portal already holds the right resume or cannot take a file, say so in the Notes and use the base. If building a tailored version is not possible in this run, upload the base and note that.
 6. Never upload a file named after a different company.
+
+## Where the files are and how to upload
+- Drive folder "Resume", id `1lWLL5Fcoq5Sgf3MCZvc7p-dHbfPPjlJo`. Find the base files there by exact name. Tailored copies go in "Resume/Tailored".
+- Contact details are on the private Notion page "Profile" (created Dec 2026). Use the +44 number outside India and the +91 number for India.
+- To upload a resume to a portal, in this order: (1) use the portal's "Google Drive" picker if it has one; (2) open the Drive file in Chrome, download it to the computer, then attach it with the browser file-upload tool; (3) if neither works, mark the role Blocked and say so in the Agent log.
