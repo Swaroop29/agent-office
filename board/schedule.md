@@ -25,3 +25,5 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 | GitHub agent | daily 21:33 | computer |
 
 Chat-only agents (no schedule, started by the owner): open source, code brush-up, system design, personal projects.
+
+| Closing session | on demand | owner says "closing session"; interactive |
