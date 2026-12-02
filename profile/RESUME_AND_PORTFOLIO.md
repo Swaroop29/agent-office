@@ -20,7 +20,7 @@ Before every application, open the owner's portfolio, https://swaroop-patil.page
 ## Where the files are and how to upload
 - Drive folder "Resume", id `1lWLL5Fcoq5Sgf3MCZvc7p-dHbfPPjlJo`. Find the base files there by exact name. Tailored copies go in "Resume/Tailored".
 - Contact details are on the private Notion page "Profile" (created Dec 2026). Use the +44 number outside India and the +91 number for India.
-- To upload a resume to a portal, in this order: (1) use the portal's "Google Drive" picker if it has one; (2) open the Drive file in Chrome, download it to the computer, then attach it with the browser file-upload tool; (3) if neither works, mark the role Blocked and say so in the Agent log.
+- To upload a resume to a portal, in this order: (1) use the portal's "Google Drive" picker if it has one; (2) open the Drive file's view page (https://drive.google.com/file/d/FILE_ID/view) in Chrome, use the download button so the PDF lands in the computer's Downloads folder, then attach that downloaded file with the browser file-upload tool (this works without any connected folder; it is the normal route, so always try it before giving up). Never click \"Allow\" on a Google permission screen from a portal's Drive importer; use route (2) instead; (3) if neither works, mark the role Blocked and say so in the Agent log.
 
 ## ATS check and reuse
 - Before applying, compare the job description with the resume you would send: list the job's must-have keywords (languages, tools, domains, level) and check how many appear naturally in the resume. If coverage is weak (roughly under 80%), build a tailored resume from the base as above, using true facts only. A role that needs a skill the owner does not have stays at that score; do not add the skill.
