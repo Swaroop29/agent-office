@@ -42,6 +42,9 @@ Some employers cap applications, so a low-scoring application can use up a slot.
 ## When blocked
 Never wait on a blocked role. Save where you stopped so a later run resumes instead of starting over: in the row's Fit notes write "Blocked: <what is needed>. Resume at: <exact page URL>. Reached: <step>. Answers ready: <short list of the non-sensitive answers already chosen>", and set Status Blocked. Then move on to the next role and close nothing the owner might need. Tabs do not survive a restart, so Notion is the only place the progress lives. Each run, start with rows that are Blocked but whose need is now met (for example the owner approved an account): set them Ready and reopen the saved URL. The run's final report lists every Blocked role with its need so the owner is notified (push) at the end of the run.
 
+## Browser cleanup
+Every agent that opens Chrome tabs or a tab group (Claude in Chrome creates a group per session) closes everything it opened before the run ends, and removes the empty group, once the run finished successfully. Close only tabs the agent itself opened this run, never the owner's own tabs. Blocked roles do not need tabs kept open, because the resume link and progress are saved in Notion. If the run failed or could not finish, leave the tabs open and say so in the report.
+
 ## Job statuses
 Not checked, Checked-no match, Ready, Referral pending, Applied, On file, Blocked, Unconfirmed, Interview, Rejected, Offer, Archived.
 When a role becomes Referral pending, set **Referral pending since** to today; the 5-day rule counts from it.
