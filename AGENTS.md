@@ -35,6 +35,7 @@ Some employers cap applications, so a low-scoring application can use up a slot.
 - Never invent facts about the candidate. Use only `profile/PROFILE.md` and the private Notion page "Profile".
 - Never create accounts, type passwords or one-time codes, or bypass a CAPTCHA.
 - Signing in to an application site, in this order: (1) "Sign in with Google" using the owner's Google account named on the private Notion page "Profile" (pick the account in the chooser; no password is typed). (2) If the site only has its own login, let Chrome's saved-password autofill fill the fields by itself, then press sign in. Never read, copy or type a saved password. (3) If autofill does not fill, a device password, fingerprint or code prompt appears, or the site asks for a one-time code or CAPTCHA, stop. Leave the page open, mark the row Blocked with a note and move on. Never store any password in Notion, the repo or a log.
+- Verification emails: for a site where the owner already has an account, the agent may read Gmail (read-only) to find that site's verification email and open its verify link. Never type a one-time login code; if only a code works, mark Blocked. Approving a site's access to the owner's Google account (an Allow screen on a new site) is the owner's decision: mark Blocked with the note "needs account approval (Google sign-up available)".
 - Never send, delete or archive email. Drafting is fine.
 - Say plainly when a tool is missing or a site is blocked; carry on with the rest.
 
