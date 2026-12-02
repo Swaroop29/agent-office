@@ -17,7 +17,11 @@ The Notion table **Target companies** lists employers worth watching (columns: C
 ## Referral first
 Applying directly is the fallback, not the default. Before any application, check who the owner knows at the company.
 1. **Personal referrers.** The Notion table **Personal referrers** lists people the owner knows personally who are ready to refer him (Company, Ready to refer). If a role's company has a row with Ready to refer = Yes or Maybe: **never apply directly.** Set the role to **Referral pending**. The referral agent drafts a message to that person and leaves it for approval. After the referral is submitted, set Applied or On file as the owner reports. If the person says no, or there is no answer after 7 days, put it in the stand-up for the owner to decide; do not apply on your own.
-2. **Other connections.** If the owner has first-degree connections currently working at the company (**Connections** table), do not apply yet. Set the role to Referral pending, note the date, and list it in the stand-up with the names so the owner can approve a referral message (see Messages) or apply directly. If the owner has not decided **5 days** after the role became Referral pending, apply directly without asking. This 5-day rule is only for other connections, never for Personal referrers.
+2. **Other connections.** If the owner has first-degree connections currently working at the company (**Connections** table), the role's fit score decides:
+   - **Below 3.5:** apply directly anyway.
+   - **3.5 to 4.4:** judge whether a referral is worth it (how well the connection fits the team or seniority, how much the company weighs referrals). If yes, set Referral pending; if not, apply directly and note why in Fit notes.
+   - **4.5 and above:** always set Referral pending and put it at the top of the stand-up as a STRONG REFERRAL CASE: say that a referral matters for this role and name the connections.
+   When a role is Referral pending, note the date, list it in the stand-up with the names so the owner can approve a referral message (see Messages) or apply directly. If the owner has not decided **5 days** after the role became Referral pending, apply directly without asking. This 5-day rule is only for other connections, never for Personal referrers.
 3. If neither applies, apply as usual.
 A role at a capped company (see Application limits) still follows these rules first.
 
