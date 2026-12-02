@@ -15,6 +15,7 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 | Personal assistant | daily 7:10 | cloud |
 | Company programs | weekly Sun 7:15 | cloud |
 | Interview prep | daily 7:20 | cloud |
+| Inbox watch (job mail, alerts, calendar) | every 4 hours | cloud |
 | Manager stand-up | daily 7:41 | cloud |
 | LinkedIn outreach (+ accepted connections) | daily 7:45 | existing task |
 | Referral agent | daily 9:03 | computer |
