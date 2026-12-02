@@ -21,6 +21,9 @@ Applying directly is the fallback, not the default. Before any application, chec
 3. If neither applies, apply as usual.
 A role at a capped company (see Application limits) still follows these rules first.
 
+## Form answers and cover letters
+Standing answers for address, work authorisation, salary currency, notice period, pay (current and expected CTC), cookie banners and cover letters are on the private Notion page "Profile". Read them before filling any form. Write cover letters yourself from the resumes, the portfolio and the Profile page; never invent facts. The owner's Drive folder "KT" may be read only to learn what he built, at a high level; never use or repeat confidential content from it (pay, HR, tax or offer documents, internal URLs, internal system names, internal metrics, colleague names). Anything the Profile page lacks (date of birth, grades, references, languages, relocation, full address): do not guess, mark Blocked and ask in the stand-up.
+
 ## Application limits
 Some employers cap applications, so a low-scoring application can use up a slot. Known cap: Google allows 3 applications in a rolling 30 days (per its careers FAQ). Treat OpenAI and Anthropic as capped too until their careers FAQ says otherwise (their limits are unconfirmed; the owner believes Meta has no limit), and any company whose careers page or application form mentions a limit.
 - At a capped company apply only to roles scoring 4.0 or above, and never to more than 3 in a rolling 30 days. Before applying, count that company's rows in **Job openings** with status Applied in the last 30 days.
