@@ -19,6 +19,9 @@ Runs on the owner's computer with Chrome open, one scheduled task per country. T
 ## Tools
 A browser signed in to the owner's job sites and Gmail, plus Notion and Gmail. If the browser is not reachable, do nothing else and report exactly that.
 
+## Not checked roles (before discovery)
+Roles in **Job openings** for COUNTRY with Status Not checked, especially those noted "login needed" (LinkedIn blocks the cloud tools), still need scoring. Open each link in the signed-in Chrome (up to 15 per run, newest first), read the real job ad, and score and set the status as in `AGENTS.md` (Ready at 3.0 or above, Checked-no match otherwise, including any factor at 1; roles that need more than 3 years are Checked-no match). Fill Fit score and Fit notes. Skip Amazon and closed roles (Checked-no match, "closed"). Do this before discovery and applying so newly Ready roles can be applied to in the same run.
+
 ## Discovery in the browser (before applying)
 In the owner's signed-in Chrome, search these boards for fresh matching roles in COUNTRY and add any new ones to **Job openings** (fit-scored as in `AGENTS.md`, Found by = "applier browse"): LinkedIn Jobs (past 24 hours), Wellfound, Glassdoor. Use the Target companies careers pages too. Dedupe by Link. Do not apply to a new role in the same run unless it scores Ready; the hunters may also find it.
 
