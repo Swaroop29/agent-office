@@ -60,6 +60,7 @@ Score each role 1.0 to 5.0 as the average of five equal factors, each 1 to 5: sk
 - "Unconfirmed" is only for an application that was submitted but could not be confirmed.
 - Any single factor at 1 means Checked-no match, whatever the average.
 - Never inflate a score.
+- Experience check (owner decision, 3 Dec 2026): before scoring or applying, read the company's own page for the role if there is one (the LinkedIn listing often leaves out the years) and copy the exact years-of-experience and level lines from the ad into Fit notes in quotes. If the ad asks for more than 3 years of total or professional experience, or says Senior, Staff, Lead or Principal, or lists a level such as "Engineer / Senior Engineer", set years required and level to 1, which means Checked-no match. This is a hard stop: never override it, and never apply. If no years or level can be found anywhere, say so in Fit notes and score years and level 3 at most.
 
 ## Board hygiene
 Keep **Job openings** clean. There is no separate cleaner agent; the hunters filter at the source and the manager tidies daily.

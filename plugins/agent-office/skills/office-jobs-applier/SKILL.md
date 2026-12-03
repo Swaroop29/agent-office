@@ -33,6 +33,7 @@ In **Job openings**, rows with Country = COUNTRY and Status = Ready. Up to 5 per
 
 ## For each role
 1. Check the table and Gmail (company name plus "application") so the same role is never applied to twice. If already applied, set On file and skip.
+1a. Experience check (hard stop): open the role's own company page, copy the exact years and level lines into Fit notes, and apply the "Experience check" rule in `AGENTS.md`. If the ad asks for more than 3 years, or says Senior, Staff, Lead or Principal, set the role to Checked-no match, note the quote, and do not apply, even if the row says Ready.
 2. Referral check: if the company has a row in **Personal referrers** (Ready to refer = Yes or Maybe), or the owner has connections working there, do not apply. Set Referral pending and note why (see "Referral first" in `AGENTS.md`). Otherwise open the link in its own tab. If closed, set Checked-no match and note "closed".
 3. Use the resume built for this role (see "Before every application"). Never upload a file named after another company. If the portal requires a file and none could be built, upload the base resume and note it.
 4. Fill the form using only the profile facts and the contact details on the private Notion page "Profile". Sponsorship questions: answer truthfully that sponsorship is needed. Right to work in COUNTRY: answer truthfully (no, unless the Profile page says otherwise). Optional diversity questions: leave blank or "prefer not to say".
