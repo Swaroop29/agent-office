@@ -15,6 +15,10 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 | `profile/PROFILE.md` | Public career facts used for fit scoring and applications |
 | `runners/` | Thin per-product wrappers that say "read `agents/X.md` and follow it" |
 | `data/` | Local scratch only; git-ignored, never committed |
+| `template/` | Clean copy for other people: no personal profile; source of the installable skills |
+| `plugins/agent-office/skills/` | Installable skills, generated from `template/` (do not edit by hand) |
+| `.claude-plugin/`, `skills.sh.json` | Marketplace files so the skills install with one command |
+| `scripts/build_skills.py` | Regenerates the skills after you change `template/` |
 
 ## What is not in this repo
 
@@ -30,3 +34,19 @@ Scheduling, connectors and browser control differ by product. Check that the new
 
 ## Want your own?
 The `template/` folder is a clean copy with no personal profile, visa assumptions or resume names, plus `template/SETUP.md`, a step-by-step setup guide. Licence: MIT.
+
+### Install the agents as skills (any AI agent)
+Every agent is also packaged as a skill in the open `SKILL.md` format, which Claude, Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode, Windsurf and many other agents read. Each skill folder is self-contained: it carries its own copy of the shared rules (`RULES.md`). There is also an `office-rules` skill with the rules on their own, and an `office-setup` skill that walks you through creating the Notion board. Start with `office-setup`.
+
+| Where you use AI | How to install |
+|---|---|
+| Claude Code | `/plugin marketplace add Swaroop29/agent-office`, then `/plugin install agent-office@agent-office` (or in one step: `/plugin install agent-office --marketplace Swaroop29/agent-office`) |
+| Claude app (web or desktop) | Customize > Plugins > Add marketplace, enter `Swaroop29/agent-office`, then install **agent-office** |
+| Codex, Gemini CLI, Copilot, Cursor, OpenCode and others | `npx skills add Swaroop29/agent-office` (pick skills with `-s`, agents with `-a`, user-wide with `-g`) |
+| Any agent that reads a skills folder | Copy the folders in `plugins/agent-office/skills/` into that agent's skills folder (for example `.agents/skills/` in a project, or `~/.claude/skills/`) |
+| ChatGPT or any agent without skills | Point it at the raw file, for example `https://raw.githubusercontent.com/Swaroop29/agent-office/main/plugins/agent-office/skills/office-manager/SKILL.md`, and say "follow this and the RULES.md next to it" |
+
+After installing, schedule the agents you want in your AI product, for example with the prompt "Run the office-manager skill". Each person's own data (profile, contacts, job board) stays in their own Notion workspace.
+
+### Changing the agents
+Edit the files in `template/`, then run `python3 scripts/build_skills.py` and commit both. `python3 scripts/build_skills.py --check` fails if the skills are out of date.

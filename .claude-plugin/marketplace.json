@@ -1,0 +1,12 @@
+{
+  "name": "agent-office",
+  "description": "Agent Office: a virtual office of AI job-search agents run from a Notion board",
+  "owner": { "name": "Swaroop Patil", "url": "https://github.com/Swaroop29" },
+  "plugins": [
+    {
+      "name": "agent-office",
+      "source": "./plugins/agent-office",
+      "description": "Manager, job hunters, appliers, referral agent, inbox watch and more, as skills. Shared rules included in every skill."
+    }
+  ]
+}
