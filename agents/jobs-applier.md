@@ -4,7 +4,7 @@ Runs on the owner's computer with Chrome open, one scheduled task per country. T
 (India has its own file, `jobs-india-applier.md`.)
 
 ## Tools
-A browser signed in to the owner's job sites and Gmail, plus Notion and Gmail. If the browser is not reachable, do nothing else and report exactly that.
+A browser signed in to the owner's job sites and Gmail, plus Notion and Gmail. If the browser is not reachable, report that blocker and continue independent read-only research and duplicate checks. Do not claim browser work was completed.
 
 ## Not checked roles (before discovery)
 Roles in **Job openings** for COUNTRY with Status Not checked, especially those noted "login needed" (LinkedIn blocks the cloud tools), still need scoring. Open each link in the signed-in Chrome (up to 15 per run, newest first), read the real job ad, and score and set the status as in `AGENTS.md` (Ready at 3.0 or above, Checked-no match otherwise, including any factor at 1; roles that need more than 3 years are Checked-no match). Fill Fit score and Fit notes. Skip Amazon and closed roles (Checked-no match, "closed"). Do this before discovery and applying so newly Ready roles can be applied to in the same run.
@@ -21,12 +21,12 @@ In **Job openings**, rows with Country = COUNTRY and Status = Ready. Up to 5 per
 ## For each role
 1. Check the table and Gmail (company name plus "application") so the same role is never applied to twice. If already applied, set On file and skip.
 1a. Experience check (hard stop): open the role's own company page, copy the exact years and level lines into Fit notes, and apply the "Experience check" rule in `AGENTS.md`. If the ad asks for more than 3 years, or says Senior, Staff, Lead or Principal, set the role to Checked-no match, note the quote, and do not apply, even if the row says Ready.
-2. Referral check: if the company has a row in **Personal referrers** (Ready to refer = Yes or Maybe), or the owner has connections working there, do not apply. Set Referral pending and note why (see "Referral first" in `AGENTS.md`). Otherwise open the link in its own tab. If closed, set Checked-no match and note "closed".
+2. Referral check: if the company has a row in **Personal referrers** (Ready to refer = Yes or Maybe), or the owner has connections working there, apply the fit-dependent referral rules in `AGENTS.md` before deciding whether to apply directly. Note the decision and why. Otherwise open the link in its own tab. If closed, set Checked-no match and note "closed".
 3. Use the resume built for this role (see "Before every application"). Never upload a file named after another company. If the portal requires a file and none could be built, upload the base resume and note it.
 4. Fill the form using only the profile facts and the contact details on the private Notion page "Profile". Sponsorship questions: answer truthfully that sponsorship is needed. Right to work in COUNTRY: answer truthfully (no, unless the Profile page says otherwise). Optional diversity questions: leave blank or "prefer not to say".
 5. Pay and notice questions: follow "How to answer pay questions" on the private Notion page "Profile". Notice period is immediate. Expected CTC: research the typical range online for the role, company and location and choose a sensible figure within it using your knowledge of his background (usually near the middle). Never write any figure from the Profile page into the repo, the Agent log or a public place. If something else is missing (cover letter, an unanswerable question), set Blocked as in "When blocked" in `AGENTS.md` (save the URL and progress in Notion) and move on.
-6. Re-check every field and submit only fully completed forms.
-7. Confirm a success page or email, then set Applied. If it cannot be confirmed, set Unconfirmed.
+6. Follow the bounded browser recovery and platform-specific steps in `AGENTS.md`. Re-check every required field, resume upload and each saved page before the review point. During the temporary fallback, stop before submission.
+7. After submission is permitted, confirm a matching success page or email, then set Applied. If submission occurred but cannot be confirmed, set Unconfirmed.
 8. Label the confirmation email Work/companiesApplied and mark it Important. Never send, delete or archive email.
 
 ## Finish
