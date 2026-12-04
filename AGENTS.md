@@ -2,8 +2,8 @@
 
 These rules apply to every file in `agents/`. They are the same whichever AI product runs the agent.
 
-## Temporary preparation-only fallback (through 6 Dec 2026, IST)
-Through 6 Dec 2026 inclusive in IST, prepare application drafts only. Do not submit applications, send outreach or email, delete records, or change schedules, even if another section normally allows it. Interactive preparation may reach the review point, including a resume upload, but stop before the final submission action. If runner ownership is uncertain, do not change shared operational records or statuses; report the evidence and proposed update instead. On 7 Dec, use the normal rules only after checking current owner instructions and runner ownership.
+## Temporary restrictions (owner update, 4 Dec 2026 IST)
+The owner lifted the application submission hold on 4 Dec 2026. Submit verified eligible applications under the normal application rules, after checking the board, Gmail and live form for duplicates or concurrent activity. Through 6 Dec 2026 inclusive in IST, do not send outreach or email, delete records, or change schedules. When runner ownership is uncertain, limit shared operational writes to narrow reconciliation of a uniquely identified application with direct submission evidence; report other proposed updates instead. Do not claim who submitted an application unless verified.
 
 ## Memory and state
 - Every run starts with no memory. All state lives in Notion: the tables **Job openings** and **Connections**, and the pages **Hunter run log** and **Stand-ups**. Create a missing table or page rather than failing.
