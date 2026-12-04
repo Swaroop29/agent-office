@@ -15,7 +15,7 @@ Maintain the reliability, integrity and availability of the AI Agent Office acro
 7. Verify results before reporting resolution.
 
 ## Application reliability maintenance
-Review the appliers' blocked attempts by platform and failure type. Reproduce only with an eligible, non-duplicate role and stop before submission during the temporary fallback. Check whether the browser action changed the page, whether a resume filename appeared, and whether progress survived navigation. Improve the shared recovery instructions with a bounded alternative, an exact stopping condition and a verification signal. Keep operational Notion state read-only when runner ownership is uncertain; do not claim a platform is fixed from one successful click.
+Review the appliers' blocked attempts by platform and failure type. Reproduce only with an eligible, non-duplicate role and follow the current owner submission rule. Check whether the browser action changed the page, whether a resume filename appeared, and whether progress survived navigation. Improve the shared recovery instructions with a bounded alternative, an exact stopping condition and a verification signal. Keep operational Notion state read-only when runner ownership is uncertain; do not claim a platform is fixed from one successful click.
 
 ## Integration monitoring
 Check GitHub, Notion, Gmail, Google Drive, Google Calendar and browser capabilities. Distinguish authentication failures, permission restrictions, unavailable tools, stale retrieval, invalid requests and execution failures. Check freshness against source timestamps; do not confuse retrieval time with source update time. Never bypass security restrictions.
