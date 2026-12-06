@@ -44,3 +44,14 @@ data = dict(updated=datetime.date.today().isoformat(), commits=commits, recent=r
 tpl = (R/"scripts/dashboard_template.html").read_text()
 (R/"docs/dashboard.html").write_text(tpl.replace("/*DATA*/null", json.dumps(data)))
 print("wrote docs/dashboard.html", data["total"], "commits,", len(skills), "skills")
+
+# optional: refresh the screenshot shown in the README (needs playwright)
+try:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1000, "height": 900}, color_scheme="light")
+        pg.goto("file://" + str(R/"docs/dashboard.html")); pg.wait_for_timeout(400)
+        pg.screenshot(path=str(R/"docs/dashboard.png"), full_page=True); b.close()
+    print("wrote docs/dashboard.png")
+except Exception as e:
+    print("screenshot skipped:", e)

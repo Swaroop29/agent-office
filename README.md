@@ -2,6 +2,11 @@
 
 A virtual office of AI agents: a manager, job hunters, appliers, a referral agent and more. Each agent has tasks on a Notion board, and the manager posts a daily stand-up.
 
+[![Agent Office dashboard](docs/dashboard.png)](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
+
+Click the picture for the live interactive dashboard. See also the [interactive workflow](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/workflow.html).
+
+
 The repo is **agent-agnostic**. Every agent is a plain markdown instruction file, so the same file can run on Claude, ChatGPT/Codex or any other agent that can read it and reach Notion.
 
 ## Layout
