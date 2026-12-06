@@ -17,7 +17,7 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 | Interview prep | daily 7:20 | cloud |
 | Inbox watch (job mail, alerts, calendar) | every 4 hours | cloud |
 | Manager stand-up | daily 7:41 | cloud |
-| LinkedIn outreach (+ accepted connections) | daily 7:45 | existing task |
+| LinkedIn outreach (+ accepted connections) | daily 11:00 | computer (existing task) |
 | Referral agent | daily 9:03 | computer |
 | India applier | every 3 days 10:03 | computer |
 | UK applier | every 3 days 11:03 | computer |

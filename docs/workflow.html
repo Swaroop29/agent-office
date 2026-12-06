@@ -1,0 +1,349 @@
+<title>Agent Office Workflow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column. Day timeline with a detail panel, then a role walkthrough, then the referral rule tester. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --fg:#17201d; --muted:#5d6a65; --line:#dde2df;
+  --cloud:#2f6f5e; --cloud-bg:#e3f0ec;
+  --laptop:#a85a1c; --laptop-bg:#f8eadc;
+  --chat:#4b5fa8; --chat-bg:#e6e9f6;
+  --accent:#2f6f5e; --ok:#2d7a45; --warn:#a8741c; --bad:#a83a32;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1b2420; --fg:#e8eeeb; --muted:#9aa8a2; --line:#2c3833;
+  --cloud:#6fc3ab; --cloud-bg:#1d3a32; --laptop:#e6a266; --laptop-bg:#3a2a1b; --chat:#9aaaf0; --chat-bg:#252c4a;
+  --accent:#6fc3ab; --ok:#6fcf8c; --warn:#e3b45e; --bad:#ef8a82; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1b2420; --fg:#e8eeeb; --muted:#9aa8a2; --line:#2c3833;
+  --cloud:#6fc3ab; --cloud-bg:#1d3a32; --laptop:#e6a266; --laptop-bg:#3a2a1b; --chat:#9aaaf0; --chat-bg:#252c4a;
+  --accent:#6fc3ab; --ok:#6fcf8c; --warn:#e3b45e; --bad:#ef8a82; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.01em}
+h2{font-size:1.4rem}
+h3{font-size:1.05rem}
+p{margin:0}
+.lead{color:var(--muted);max-width:62ch;margin-top:10px}
+.label{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+code,.mono{font-family:var(--mono);font-size:.85em}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.tag.cloud{background:var(--cloud-bg);color:var(--cloud)}
+.tag.laptop{background:var(--laptop-bg);color:var(--laptop)}
+.tag.chat{background:var(--chat-bg);color:var(--chat)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.fbtn{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:8px;font-size:.85rem}
+.fbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.board{grid-template-columns:minmax(0,1fr)}}
+.phases{display:flex;flex-direction:column;gap:18px}
+.phase h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:.95rem;margin-bottom:8px}
+.phase h3 span{font-family:var(--mono);font-weight:400;font-size:.78rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:0}
+.chip b{font-size:.86rem;font-weight:600}
+.chip i{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.chip.cloud{border-left:4px solid var(--cloud)}
+.chip.laptop{border-left:4px solid var(--laptop)}
+.chip.chat{border-left:4px solid var(--chat)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.chip[aria-pressed="true"] i{color:inherit;opacity:.8}
+.chip[hidden]{display:none}
+.panel{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel dl{margin:0;display:grid;gap:10px}
+.panel dt{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.panel dd{margin:2px 0 0}
+.panel .file{font-family:var(--mono);font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+/* walkthrough */
+.walk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.stepper{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.step{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:.8rem;white-space:nowrap}
+.step[aria-current="step"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.step.done{opacity:.6}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:640px){.stage{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg);min-width:0}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;font-size:.88rem}
+.row span:first-child{color:var(--muted)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--line);width:fit-content}
+.pill.good{background:var(--cloud-bg);color:var(--ok)}
+.pill.wait{background:var(--laptop-bg);color:var(--warn)}
+.pill.stop{background:var(--laptop-bg);color:var(--bad)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--fg);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+/* referral rule */
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+@media(max-width:700px){.rule{grid-template-columns:minmax(0,1fr)}}
+.field{display:flex;flex-direction:column;gap:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.score{font-family:var(--display);font-size:2.4rem;font-weight:700}
+.toggle{display:flex;gap:8px;flex-wrap:wrap}
+.outcome{border-radius:10px;padding:14px;background:var(--cloud-bg);color:var(--fg);display:flex;flex-direction:column;gap:6px}
+.outcome strong{font-family:var(--display);font-size:1.1rem}
+.safety{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.safety div{border-top:2px solid var(--line);padding-top:10px;font-size:.9rem}
+.safety b{display:block;margin-bottom:2px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.search{border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 12px;border-radius:8px;font:inherit;min-width:0;flex:1 1 180px;max-width:280px}
+.clock{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.clock .time{font-family:var(--mono);font-size:2rem;font-weight:500}
+.track{position:relative;height:34px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.tick{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;border-radius:2px;opacity:.85}
+.tick.cloud{background:var(--cloud)}.tick.laptop{background:var(--laptop)}.tick.chat{background:var(--chat)}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--fg)}
+.hours{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mini{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mini button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:.86rem}
+.mini .none{color:var(--muted);font-size:.86rem}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}}
+.tables{display:flex;flex-wrap:wrap;gap:8px}
+.tbl{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-size:.88rem}
+.tbl[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.rw{grid-template-columns:minmax(0,1fr)}}
+.rw h4{margin:0 0 6px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.rw button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 9px;margin-bottom:6px;font-size:.84rem}
+</style>
+
+<main>
+  <header>
+    <div class="topbar"><p class="label">swaroop29 / agent-office</p><button class="fbtn" id="themebtn" aria-label="Switch colour theme">Theme: auto</button></div>
+    <h1>How the Agent Office works</h1>
+    <p class="lead">Scheduled agents find jobs, score them, apply and draft referral messages. Notion is the board. The repo holds the plain-markdown rules every agent reads before it acts. Tap anything below.</p>
+  </header>
+
+  <section aria-labelledby="day">
+    <h2 id="day">One day in the office (IST)</h2>
+    <div class="legend">
+      <span class="tag cloud">Cloud: runs without a computer</span>
+      <span class="tag laptop">Laptop: needs your Chrome open</span>
+      <span class="tag chat">Chat: you start it</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter agents by where they run">
+      <button class="fbtn" data-f="all" aria-pressed="true">All</button>
+      <button class="fbtn" data-f="cloud" aria-pressed="false">Cloud</button>
+      <button class="fbtn" data-f="laptop" aria-pressed="false">Laptop</button>
+      <button class="fbtn" data-f="chat" aria-pressed="false">Chat</button>
+      <input class="search" id="q" type="search" placeholder="Search agents" aria-label="Search agents">
+    </div>
+    <div class="board">
+      <div class="phases" id="phases"></div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="clk">
+    <h2 id="clk">What is running at any time?</h2>
+    <p class="lead">Drag the time. Each mark is a scheduled run (IST). Weekly agents are shown on the day they run.</p>
+    <div class="clock">
+      <div class="time" id="clockOut">07:41</div>
+      <div class="track" id="track"><div class="cursor" id="cursor"></div></div>
+      <div class="hours"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      <input id="scrub" type="range" min="0" max="1439" step="1" value="461" aria-label="Time of day in IST">
+      <div class="nav"><button class="btn ghost" id="nowBtn">Jump to now (IST)</button></div>
+      <div class="cols">
+        <div class="mini"><span class="label">Within 30 minutes</span><div id="nearList"></div></div>
+        <div class="mini"><span class="label">Next up</span><div id="nextList"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="flw">
+    <h2 id="flw">Who touches which table?</h2>
+    <p class="lead">Pick a Notion table or inbox. Left shows the agents that put things in. Right shows the agents that read from it.</p>
+    <div class="flow">
+      <div class="tables" id="tables" role="group" aria-label="Notion tables"></div>
+      <div class="card rw" id="rw" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="life">
+    <h2 id="life">Follow one job through the office</h2>
+    <p class="lead">Step through a sample role. The board column shows what Notion says at each point and which agent moved it.</p>
+    <div class="walk">
+      <div class="stepper" id="stepper" role="list"></div>
+      <div class="stage" id="stage"></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev">Back</button>
+        <button class="btn" id="next">Next step</button>
+        <button class="btn ghost" id="alt"></button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ref">
+    <h2 id="ref">Referral or apply directly?</h2>
+    <p class="lead">The rule in AGENTS.md. Move the score and say whether you have a connection at the company.</p>
+    <div class="rule">
+      <div class="field">
+        <label for="score" class="label">Fit score (1.0 to 5.0)</label>
+        <div class="score" id="scoreOut">3.8</div>
+        <input id="score" type="range" min="1" max="5" step="0.1" value="3.8">
+        <span class="label" style="margin-top:8px">Who do you know there?</span>
+        <div class="toggle" role="group" aria-label="Connections at the company">
+          <button class="fbtn" data-c="personal" aria-pressed="false">A personal referrer</button>
+          <button class="fbtn" data-c="conn" aria-pressed="true">A LinkedIn connection</button>
+          <button class="fbtn" data-c="none" aria-pressed="false">Nobody</button>
+        </div>
+      </div>
+      <div class="outcome" id="outcome" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="safe">
+    <h2 id="safe">Rules every agent follows</h2>
+    <div class="safety">
+      <div><b>Score first</b>Five equal factors from 1 to 5. Any factor at 1 means no match. Never inflate a score.</div>
+      <div><b>Experience hard stop</b>More than 3 years, or Senior, Staff, Lead or Principal, is Checked-no match. No exceptions.</div>
+      <div><b>Draft, approve, send</b>Messages are drafted into Notion. Only a row marked Approved to send is sent, word for word.</div>
+      <div><b>Never guess, never type secrets</b>No passwords or codes. A missing answer sets the role to Blocked with the exact page to resume from.</div>
+      <div><b>Verify before saying Applied</b>Applied needs a success page or confirmation email. Otherwise it is Unconfirmed.</div>
+      <div><b>Private data stays private</b>Connections, pay and Notion IDs live in Notion. The repo is public and holds rules only.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const AGENTS=[
+ {id:'scan',n:'Channel scanner',t:'5:47 daily',w:'cloud',ph:0,d:'Reads public Telegram job channels and adds new openings to Job openings.',r:'Public job channel previews',o:'New rows in Job openings, deduped by link',f:'agents/channel-scanner.md'},
+ {id:'hunt',n:'Country hunters (14)',t:'6:07 to 7:47, every 3 days',w:'cloud',ph:0,d:'One hunter per country: India, UK, Ireland, Netherlands, Germany, Luxembourg, France, Spain, Switzerland, Sweden, Finland. Each finds software roles, checks the years and level on the company page, scores them and stores them. Hunters never apply.',r:'Job boards, company pages, Gmail alerts (read-only)',o:'Job openings rows with Fit score and Fit notes; a line in the Hunter run log',f:'agents/jobs-hunter.md, jobs-india-hunter.md'},
+ {id:'startup',n:'Startup hunter',t:'Wed 6:55',w:'cloud',ph:0,d:'Finds software roles at startups in India and Europe.',r:'Web search, Firecrawl, Indeed',o:'Job openings rows',f:'agents/startup-hunter.md'},
+ {id:'sch',n:'Scholarships and PhD',t:'Mon 6:45 and Tue 6:45',w:'cloud',ph:0,d:'Two weekly scans for free, fully funded scholarships and PhD openings, UK first.',r:'DAAD, FindAPhD, jobs.ac.uk, EURAXESS',o:'Scholarships and PhD openings tables',f:'agents/scholarships.md, phd-research.md'},
+ {id:'pa',n:'Personal assistant',t:'7:10 daily',w:'cloud',ph:0,d:'Reads your calendar and to-dos, flags clashes and what is due today.',r:'Google Calendar, Notion to-dos',o:'Notes for the stand-up',f:'agents/personal-assistant.md'},
+ {id:'prog',n:'Company programs',t:'Sun 7:15',w:'cloud',ph:0,d:'Tracks programmes and workshops from Google, Microsoft, Amazon, Meta, Stripe and similar.',r:'Company early-career pages',o:'Opportunities table',f:'agents/company-programs.md'},
+ {id:'prep',n:'Interview prep',t:'7:20 daily',w:'cloud',ph:0,d:'When an interview is on the calendar in the next 7 days, builds a prep page with the job description, likely rounds and a topic plan.',r:'Calendar, Job openings',o:'Notion page "Interview prep: COMPANY"',f:'agents/interview-prep.md'},
+ {id:'inbox',n:'Inbox watch',t:'Every 4 hours',w:'cloud',ph:0,d:'Reads Gmail for interviews, rejections, confirmations and job alerts. Keeps the board in step with real emails and mines alerts for new roles.',r:'Gmail (read-only)',o:'Status changes on Job openings, calendar entries',f:'agents/inbox-watch.md'},
+ {id:'mgr',n:'Manager stand-up',t:'7:41 daily',w:'cloud',ph:1,d:'Cleans the board first (archives stale or unfit rows), reads yesterday\'s closeout and the agent logs, then posts the stand-up with a plan for the day. Strong referral cases and blockers go to the top.',r:'Agent log, Hunter run log, Job openings changes',o:'Today\'s entry on the Stand-ups page',f:'agents/manager.md'},
+ {id:'li',n:'LinkedIn outreach',t:'11:00 daily',w:'laptop',ph:2,d:'Sends the approved first message to new connections and adds accepted connections to the Connections table.',r:'LinkedIn in your Chrome, Connections table',o:'Outreach status and Last contacted',f:'agents/linkedin-accepted-connections.md'},
+ {id:'ref',n:'Referral agent',t:'9:03 daily',w:'laptop',ph:2,d:'For each Ready role, checks Personal referrers first, then your connections at that company. Drafts a message into the Connections row. Sends only when you set Approved to send.',r:'Job openings, Personal referrers, Connections',o:'Draft message, Referral contact, Outreach status',f:'agents/referral.md'},
+ {id:'ina',n:'India applier',t:'10:03, every 3 days',w:'laptop',ph:2,d:'Applies to India roles marked Ready, highest score first. Re-checks the company page for years and level before it applies.',r:'Job openings, your signed-in browser, Gmail',o:'Applied, Unconfirmed or Blocked, with evidence in Fit notes',f:'agents/jobs-india-applier.md'},
+ {id:'uka',n:'UK and Europe appliers',t:'11:03 to 20:03, every 3 days',w:'laptop',ph:2,d:'One applier per country, one per hour. Same rules as the India applier, plus sponsorship answers.',r:'Job openings, browser, Gmail',o:'Applied, Unconfirmed or Blocked',f:'agents/jobs-applier.md'},
+ {id:'ev',n:'Events and hackathons',t:'Sat 11:33',w:'laptop',ph:2,d:'Finds hackathons and events, and applies where it is free and clearly relevant.',r:'Devpost, MLH, Luma, Meetup',o:'Opportunities table',f:'agents/events-hackathons.md'},
+ {id:'gh',n:'GitHub agent',t:'21:33 daily',w:'laptop',ph:3,d:'Lists review requests and failing checks, and checks you have a commit today for the streak.',r:'github.com notifications',o:'Suggested smallest useful commit',f:'agents/github.md'},
+ {id:'close',n:'Closing session',t:'You say "closing session"',w:'chat',ph:3,d:'A short chat that reviews the day, settles pending stand-up items, updates to-dos and previews tomorrow.',r:'Stand-up, calendar, Gmail, board',o:'Closeout entry the next manager run reads',f:'agents/closing-session.md'},
+ {id:'chat',n:'Practice agents',t:'You start them',w:'chat',ph:3,d:'Code brush-up, system design, personal projects and open source. Interactive, no schedule.',r:'Your answers',o:'Next problem or build step',f:'agents/chat/*.md'},
+ {id:'ops',n:'Technical operations',t:'On demand',w:'chat',ph:3,d:'Checks that the office itself is healthy: schedules, runners and Notion access.',r:'Runner and schedule state',o:'A health report',f:'agents/technical-operations.md'}
+];
+const PH=[{n:'Find and prepare',s:'5:47 to 7:47'},{n:'Brief you',s:'7:41'},{n:'Act',s:'9:03 to 20:03'},{n:'Wrap up',s:'evening'}];
+const MIN={scan:[347],hunt:[367,377,387,397,407,427,437,447,467,477,487],startup:[415],sch:[405],pa:[430],prog:[435],prep:[440],inbox:[0,240,480,720,960,1200],mgr:[461],li:[660],ref:[543],ina:[603],uka:[663,723,783,843,903,963,1023,1083,1143,1203],ev:[693],gh:[1293]};
+const DAY={startup:3,sch:1,prog:0,ev:6};
+const IO={scan:{w:['Job openings'],r:[]},hunt:{w:['Job openings','Hunter run log','Agent log'],r:['Target companies','Gmail']},startup:{w:['Job openings'],r:['Target companies']},sch:{w:['Scholarships','PhD openings'],r:[]},pa:{w:['To-dos','Agent log'],r:['Calendar','To-dos']},prog:{w:['Opportunities'],r:[]},prep:{w:['Agent log'],r:['Calendar','Job openings']},inbox:{w:['Job openings','Calendar','Agent log'],r:['Gmail']},mgr:{w:['Stand-ups','Job openings'],r:['Agent log','Hunter run log','Job openings','Stand-ups']},li:{w:['Connections'],r:['Connections']},ref:{w:['Connections','Job openings','Personal referrers'],r:['Job openings','Personal referrers','Connections']},ina:{w:['Job openings','Agent log'],r:['Job openings','Gmail']},uka:{w:['Job openings','Agent log'],r:['Job openings','Gmail']},ev:{w:['Opportunities','Agent log'],r:[]},gh:{w:['Agent log'],r:[]},close:{w:['Stand-ups','To-dos'],r:['Stand-ups','Job openings','Connections','Calendar','Gmail','To-dos']},chat:{w:[],r:[]},ops:{w:['Agent log'],r:['Agent log']}};
+let cur='mgr',filter='all',query='';
+const $=s=>document.querySelector(s);
+function renderChips(){
+  $('#phases').innerHTML=PH.map((p,i)=>{
+    const items=AGENTS.filter(a=>a.ph===i);
+    return `<div class="phase"><h3>${p.n}<span>${p.s}</span></h3><div class="chips">${items.map(a=>
+      `<button class="chip ${a.w}" data-id="${a.id}" aria-pressed="${a.id===cur}" ${(filter!=='all'&&a.w!==filter)||(query&&!(a.n+' '+a.d).toLowerCase().includes(query))?'hidden':''}><b>${a.n}</b><i>${a.t}</i></button>`).join('')}</div></div>`}).join('');
+}
+function renderPanel(){
+  const a=AGENTS.find(x=>x.id===cur);
+  $('#panel').innerHTML=`<span class="tag ${a.w}">${{cloud:'Cloud',laptop:'Laptop',chat:'Chat'}[a.w]}</span><h3>${a.n}</h3><p class="mono" style="color:var(--muted)">${a.t}</p><p>${a.d}</p>
+  <dl><div><dt>Reads</dt><dd>${a.r}</dd></div><div><dt>Writes</dt><dd>${a.o}</dd></div><div><dt>Instruction file</dt><dd class="file">${a.f}</dd></div></dl>`;
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');
+  if(c){cur=c.dataset.id;renderChips();renderPanel();return}
+  const f=e.target.closest('[data-f]');
+  if(f){filter=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));renderChips();}
+});
+
+/* walkthrough */
+const PATHS={
+ direct:{label:'See the no-connection path',steps:[
+  {s:'Found',a:'Country hunter',st:'Not checked',k:'wait',x:'A hunter finds "Backend Engineer, Stockholm" on a company page and copies the exact years and level lines into Fit notes.',n:'Fit score: not set yet. Years in ad: "2+ years".'},
+  {s:'Scored',a:'Country hunter',st:'Ready',k:'good',x:'Five factors average 3.6, above 3.0, and nothing is at 1. The hunter stores the row. Hunters never apply.',n:'Fit score 3.6. Skills 4, years 4, level 4, domain 3, location 3.'},
+  {s:'Briefed',a:'Manager',st:'Ready',k:'good',x:'The 7:41 stand-up lists the role among today\'s Ready roles so you can see what the appliers will pick up.',n:'Listed in today\'s stand-up.'},
+  {s:'Referral check',a:'Applier',st:'Ready',k:'good',x:'Before applying, the applier checks Personal referrers and Connections. Nobody works there, so it applies directly.',n:'No referral route. Applying directly.'},
+  {s:'Applied',a:'Applier',st:'Applied',k:'good',x:'The applier re-reads the company page, fills the form from your Profile page, submits, and matches the success page to the same requisition.',n:'APPLIED with confirmation text and date saved in Fit notes.'}]},
+ refer:{label:'See the referral path',steps:[
+  {s:'Found',a:'Country hunter',st:'Not checked',k:'wait',x:'A hunter finds "Software Engineer, London" at a large company.',n:'Years in ad: "1 to 3 years".'},
+  {s:'Scored',a:'Country hunter',st:'Referral pending',k:'wait',x:'Score 4.6. You have two connections there, so by the rule the role is held for a referral and sets "Referral pending since" to today.',n:'Fit score 4.6. Strong referral case.'},
+  {s:'Briefed',a:'Manager',st:'Referral pending',k:'wait',x:'The stand-up puts it at the top as a STRONG REFERRAL CASE and names the connections.',n:'Top of the stand-up.'},
+  {s:'Drafted',a:'Referral agent',st:'Referral pending',k:'wait',x:'The referral agent writes a message into the connection\'s Draft message field. Outreach status becomes Draft ready.',n:'Draft ready on the Connections row.'},
+  {s:'You approve',a:'You',st:'Referral pending',k:'wait',x:'You read the draft and set Approved to send. Nothing is sent before this.',n:'Outreach status: Approved to send.'},
+  {s:'Sent',a:'Referral agent',st:'Referral pending',k:'wait',x:'The agent sends the exact approved text and sets Messaged. If you do not decide within 5 days, the role goes to the applier.',n:'Messaged. Clock: 5 days from "Referral pending since".'},
+  {s:'Applied',a:'Applier',st:'Applied',k:'good',x:'After the referral or the 5-day wait, the applier submits and confirms.',n:'APPLIED, referral noted.'}]},
+ stop:{label:'See the hard-stop path',steps:[
+  {s:'Found',a:'Alerts and hunters',st:'Not checked',k:'wait',x:'A job alert lists "Cloud Engineer, Stockholm". The alert does not show the years.',n:'No years yet.'},
+  {s:'Checked',a:'Applier',st:'Checked-no match',k:'stop',x:'Reading the company\'s own page shows "7+ years" and "Senior". Years and level are set to 1, which is a hard stop.',n:'"7+ years", "Senior" copied in quotes. Never applied.'}]}
+};
+let path='direct',i=0;
+function renderWalk(){
+  const P=PATHS[path],S=P.steps;
+  $('#stepper').innerHTML=S.map((x,j)=>`<button class="step ${j<i?'done':''}" role="listitem" data-j="${j}" ${j===i?'aria-current="step"':''}>${x.s}</button>`).join('');
+  const x=S[i];
+  $('#stage').innerHTML=`<div class="card"><span class="label">Who acts</span><h3>${x.a}</h3><p>${x.x}</p></div>
+  <div class="card"><span class="label">Notion, Job openings</span>
+   <div class="row"><span>Status</span><span><span class="pill ${x.k}">${x.st}</span></span></div>
+   <div class="row"><span>Fit notes</span><span>${x.n}</span></div></div>`;
+  $('#prev').disabled=i===0;$('#next').disabled=i===S.length-1;
+  const order=Object.keys(PATHS),nx=order[(order.indexOf(path)+1)%order.length];
+  $('#alt').textContent=PATHS[nx].label;$('#alt').dataset.k=nx;
+}
+$('#stepper').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){i=+b.dataset.j;renderWalk()}});
+$('#prev').onclick=()=>{i=Math.max(0,i-1);renderWalk()};
+$('#next').onclick=()=>{i=Math.min(PATHS[path].steps.length-1,i+1);renderWalk()};
+$('#alt').onclick=e=>{path=e.currentTarget.dataset.k;i=0;renderWalk()};
+
+/* referral rule */
+let conn='conn';
+function outcome(){
+  const s=+$('#score').value;$('#scoreOut').textContent=s.toFixed(1);
+  let t,b;
+  if(s<3){t='No match. Not applied.';b='Below 3.0 the role is not Ready. Scores from 2.0 to 2.9 are kept for two weeks, then archived.'}
+  else if(conn==='personal'){t='Ask the personal referrer first.';b='A personal referrer who is ready to refer always comes first. The agent drafts a message to that person using their contact details. The role is Referral pending.'}
+  else if(conn==='none'){t='Apply directly.';b='Nobody you know works there, so the applier takes the role, highest scores first.'}
+  else if(s<3.5){t='Apply directly.';b='Under 3.5 a referral is not worth a favour. The applier goes ahead without one.'}
+  else if(s<4.5){t='The agent judges it.';b='From 3.5 to 4.4 the agent weighs how well the connection fits the team and how much the company values referrals. Yes sets Referral pending. No applies directly and says why in Fit notes.'}
+  else{t='Hold for a referral. Strong case.';b='At 4.5 and above the role is always Referral pending, listed at the top of the stand-up with the connections named. If you do nothing for 5 days, the applier takes it.'}
+  $('#outcome').innerHTML=`<span class="label">Outcome</span><strong>${t}</strong><p>${b}</p>`;
+}
+$('#score').addEventListener('input',outcome);
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{conn=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));outcome()});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderChips()});
+const TH=['auto','light','dark'];let ti=0;
+$('#themebtn').onclick=()=>{ti=(ti+1)%3;const r=document.documentElement;if(TH[ti]==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',TH[ti]);$('#themebtn').textContent='Theme: '+TH[ti]};
+
+/* clock */
+const fmt=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const track=$('#track');
+AGENTS.forEach(a=>(MIN[a.id]||[]).forEach(m=>{const t=document.createElement('div');t.className='tick '+a.w;t.style.left=(m/1440*100)+'%';t.title=a.n+' '+fmt(m)+(DAY[a.id]!==undefined?' ('+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][DAY[a.id]]+')':'');track.appendChild(t)}));
+function runs(){const r=[];AGENTS.forEach(a=>(MIN[a.id]||[]).forEach(m=>r.push({a,m})));return r.sort((x,y)=>x.m-y.m)}
+const RUNS=runs();
+function mini(list){return list.length?list.map(x=>`<button data-id="${x.a.id}" class="goto">${fmt(x.m)}  ${x.a.n}${DAY[x.a.id]!==undefined?' ('+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][DAY[x.a.id]]+')':''}</button>`).join(''):'<span class="none">Nothing</span>'}
+function clock(){
+  const v=+$('#scrub').value;$('#clockOut').textContent=fmt(v)+' IST';$('#cursor').style.left=(v/1440*100)+'%';
+  const near=RUNS.filter(r=>Math.abs(r.m-v)<=30);
+  let nx=RUNS.filter(r=>r.m>v+30).slice(0,3);if(!nx.length)nx=RUNS.slice(0,3);
+  $('#nearList').innerHTML=mini(near);$('#nextList').innerHTML=mini(nx);
+}
+$('#scrub').addEventListener('input',clock);
+$('#nowBtn').onclick=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const h=+p.find(x=>x.type==='hour').value%24,m=+p.find(x=>x.type==='minute').value;$('#scrub').value=h*60+m;clock()};
+document.addEventListener('click',e=>{const g=e.target.closest('.goto');if(g){cur=g.dataset.id;renderChips();renderPanel();$('#panel').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+
+/* tables */
+const TABLES=['Job openings','Connections','Personal referrers','Target companies','Opportunities','Scholarships','PhD openings','Stand-ups','Agent log','Hunter run log','To-dos','Gmail','Calendar'];
+let tb='Job openings';
+function renderTables(){
+  $('#tables').innerHTML=TABLES.map(t=>`<button class="tbl" data-t="${t}" aria-pressed="${t===tb}">${t}</button>`).join('');
+  const w=AGENTS.filter(a=>(IO[a.id]||{w:[]}).w.includes(tb)),r=AGENTS.filter(a=>(IO[a.id]||{r:[]}).r.includes(tb));
+  const col=(h,l)=>`<div><h4>${h}</h4>${l.length?l.map(a=>`<button class="goto" data-id="${a.id}">${a.n}</button>`).join(''):'<span class="none" style="color:var(--muted);font-size:.86rem">None</span>'}</div>`;
+  $('#rw').innerHTML=col('Written by',w)+col('Read by',r);
+}
+$('#tables').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tb=b.dataset.t;renderTables()}});
+$('#rw').addEventListener('click',e=>{});
+renderChips();renderPanel();renderWalk();outcome();clock();renderTables();
+</script>
