@@ -1,0 +1,64 @@
+<title>Agent Office Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--fg:#1d2330;--mut:#667085;--line:#e4e0d6;--a:#2f6f5e;--b:#c8803a;--c:#4a5fa8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12161d;--card:#1a2029;--fg:#e8ebf0;--mut:#8b95a5;--line:#2a323f;--a:#5cc2a4;--b:#e0a35f;--c:#8ea2e8;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12161d;--card:#1a2029;--fg:#e8ebf0;--mut:#8b95a5;--line:#2a323f;--a:#5cc2a4;--b:#e0a35f;--c:#8ea2e8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font:600 26px/1.2 Georgia,serif;margin:0}p.s{color:var(--mut);margin:4px 0 0}
+button{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:20px 0}
+.t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.t b{display:block;font:600 28px Georgia,serif}.t span{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+h2{font:600 15px system-ui;margin:0 0 10px}svg{width:100%;height:auto;display:block}
+.bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:13px}.bar i{display:block;height:12px;border-radius:3px;background:var(--a)}.bar em{font-style:normal;color:var(--mut);min-width:30px}
+.bar span{min-width:72px;overflow:hidden;text-overflow:ellipsis}
+code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px;word-break:break-all}
+.cmd{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+input{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);margin-bottom:8px}
+.sk{max-height:340px;overflow:auto}.sk div{padding:7px 0;border-top:1px solid var(--line)}.sk b{font-size:13px}.sk p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:13px}td{padding:5px 6px;border-top:1px solid var(--line)}.w{overflow-x:auto}
+.pill{font-size:11px;padding:1px 7px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+footer{color:var(--mut);font-size:12px;margin-top:20px}
+</style>
+<main>
+<header><div><h1>Agent Office Dashboard</h1><p class="s">Repo activity, agents and installable skills. Built from git only; no job-board numbers.</p></div>
+<button id="th">Theme</button></header>
+<div class="tiles" id="tiles"></div>
+<div class="grid">
+<div class="c"><h2>Commits per day</h2><div id="cm"></div></div>
+<div class="c"><h2>Where each agent runs</h2><div id="rn"></div></div>
+<div class="c"><h2>Repo files by folder</h2><div id="ar"></div></div>
+<div class="c" style="grid-column:1/-1"><h2>Install the plugin</h2>
+<p class="s">Claude Code</p>
+<div class="cmd"><code>/plugin marketplace add Swaroop29/agent-office</code><button data-c="/plugin marketplace add Swaroop29/agent-office">Copy</button></div>
+<div class="cmd"><code>/plugin install agent-office@agent-office</code><button data-c="/plugin install agent-office@agent-office">Copy</button></div>
+<p class="s">Claude app: Customize &gt; Plugins &gt; Add marketplace &gt; <code>Swaroop29/agent-office</code></p></div>
+</div>
+<div class="c" style="margin-top:14px"><h2>Skills in the plugin <span class="pill" id="sn"></span></h2><input id="q" placeholder="Search skills"><div class="sk" id="sk"></div></div>
+<div class="grid" style="margin-top:14px">
+<div class="c"><h2>Schedule (IST)</h2><div class="w"><table id="sc"></table></div></div>
+<div class="c"><h2>Latest commits</h2><div id="rc"></div></div>
+</div>
+<footer id="ft"></footer>
+</main>
+<script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('tiles').innerHTML=[[D.total,'commits'],[D.agents+D.chat,'agents'],[D.skills.length,'plugin skills'],[D.sched.cloud,'cloud schedules'],[D.sched.computer,'laptop schedules'],[D.files,'files']].map(([n,l])=>`<div class="t"><b>${n}</b><span>${l}</span></div>`).join('');
+const mx=Math.max(...D.commits.map(c=>c[1])),W=360,H=150,bw=W/D.commits.length;
+$('cm').innerHTML=`<svg viewBox="0 -16 ${W} ${H+38}" role="img" aria-label="Commits per day">`+D.commits.map((c,i)=>{const h=c[1]/mx*H;return `<rect x="${i*bw+4}" y="${H-h}" width="${bw-8}" height="${h}" rx="3" fill="var(--a)"><title>${c[0]}: ${c[1]}</title></rect><text x="${i*bw+bw/2}" y="${H-h-4}" text-anchor="middle" font-size="11" fill="var(--fg)">${c[1]}</text><text x="${i*bw+bw/2}" y="${H+15}" text-anchor="middle" font-size="10" fill="var(--mut)">${c[0].slice(5)}</text>`}).join('')+'</svg>';
+const bars=(o,col)=>{const m=Math.max(...Object.values(o));return Object.entries(o).map(([k,v])=>`<div class="bar"><span>${E(k)}</span><i style="width:${v/m*55}%;background:${col}"></i><em>${v}</em></div>`).join('')};
+$('rn').innerHTML=bars({'Cloud':D.sched.cloud,'Laptop':D.sched.computer,'Chat only':D.sched.chat},'var(--b)');
+$('ar').innerHTML=bars(D.area,'var(--c)');
+$('sn').textContent=D.skills.length;
+const rs=()=>{const q=$('q').value.toLowerCase();$('sk').innerHTML=D.skills.filter(s=>(s.name+s.desc).toLowerCase().includes(q)).map(s=>`<div><b>${E(s.name)}</b><p>${E(s.desc)}</p></div>`).join('')};$('q').oninput=rs;rs();
+$('sc').innerHTML=D.schedule.map(r=>`<tr><td>${E(r[0])}</td><td>${E(r[1])}</td><td>${E(r[2])}</td></tr>`).join('');
+$('rc').innerHTML=D.recent.map(r=>`<div class="bar"><code>${r[0]}</code><span style="min-width:0;white-space:normal">${E(r[2])}</span></div>`).join('');
+$('ft').textContent='Generated '+D.updated+' by scripts/build_dashboard.py. Re-run it after changes.';
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.c).then(()=>b.textContent='Copied',()=>{});setTimeout(()=>b.textContent='Copy',1500)});
+$('th').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark'};
+</script>

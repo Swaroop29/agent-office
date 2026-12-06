@@ -19,6 +19,7 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 | `plugins/agent-office/skills/` | Installable skills, generated from `template/` (do not edit by hand) |
 | `.claude-plugin/`, `skills.sh.json` | Marketplace files so the skills install with one command |
 | `docs/workflow.html` | Interactive map of the office: daily schedule, which agent touches which table, one job's journey, referral rule. Open it in a browser |
+| `docs/dashboard.html` | Repo dashboard (commits, agents, plugin skills, schedule); rebuild with `python3 scripts/build_dashboard.py`. Git data only, no job-board numbers |
 | `scripts/build_skills.py` | Regenerates the skills after you change `template/` |
 
 ## What is not in this repo
