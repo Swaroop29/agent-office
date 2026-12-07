@@ -3,18 +3,9 @@
 A virtual office of AI agents: a manager, job hunters, appliers, a referral agent and more. Each agent has tasks on a Notion board, and the manager posts a daily stand-up.
 
 <!-- DASHBOARD:START -->
-**52 commits · 23 agents · 23 plugin skills · 13 cloud and 7 laptop schedules** (as of 2026-12-07). [Open the live interactive dashboard](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
+[![Agent Office dashboard](docs/dashboard.png)](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
 
-| Day | Commits | |
-|---|---|---|
-| 2026-12-01 | 15 | ████████████████████ |
-| 2026-12-02 | 15 | ████████████████████ |
-| 2026-12-03 | 5 | ███████ |
-| 2026-12-04 | 11 | ███████████████ |
-| 2026-12-05 | 2 | ███ |
-| 2026-12-06 | 3 | ████ |
-| 2026-12-07 | 1 | █ |
-
+Screenshot of [docs/dashboard.html](docs/dashboard.html) (repo data only). Click it for the live interactive page.
 <!-- DASHBOARD:END -->
 
 See also the [interactive workflow](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/workflow.html).
