@@ -29,4 +29,4 @@ Name, Type (Hackathon, Event, Company program, Workshop, Open source), Organiser
 Name, Company, Role or team, How I know them, Contact, Ready to refer (Yes, Maybe, No), Last asked, Notes. Filled in by the owner; agents read it and update Last asked.
 
 ## Target companies
-Company (title), Country, Type (Big tech, Scale-up, Startup, Fintech, Other), Sponsors visa (Yes - verified, Likely, Unknown, No), Evidence, Careers page, Priority, Added by (Owner, Agent), Added on, Last checked, Notes.
+Company (title), Country, Type (Big tech, Scale-up, Startup, Fintech, Other), Sponsors visa (Yes, Yes - verified, Likely, Unknown, No), Evidence, Careers page, Priority, Added by (Owner, Agent), Added on, Last checked, Notes.
