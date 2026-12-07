@@ -2,13 +2,12 @@
 
 A virtual office of AI agents: a manager, job hunters, appliers, a referral agent and more. Each agent has tasks on a Notion board, and the manager posts a daily stand-up.
 
-<!-- DASHBOARD:START -->
-[![Agent Office dashboard](docs/dashboard.png)](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
+<!-- WORKFLOW:START -->
+[![Agent Office workflow](docs/workflow.png)](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/workflow.html)
 
-Screenshot of [docs/dashboard.html](docs/dashboard.html) (repo data only). Click it for the live interactive page.
-<!-- DASHBOARD:END -->
+Screenshot of [docs/workflow.html](docs/workflow.html). Click it for the interactive workflow.
+<!-- WORKFLOW:END -->
 
-See also the [interactive workflow](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/workflow.html).
 
 
 The repo is **agent-agnostic**. Every agent is a plain markdown instruction file, so the same file can run on Claude, ChatGPT/Codex or any other agent that can read it and reach Notion.
@@ -28,7 +27,7 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 | `plugins/agent-office/skills/` | Installable skills, generated from `template/` (do not edit by hand) |
 | `.claude-plugin/`, `skills.sh.json` | Marketplace files so the skills install with one command |
 | `docs/workflow.html` | Interactive map of the office: daily schedule, which agent touches which table, one job's journey, referral rule. Open it in a browser |
-| `docs/dashboard.html` | Repo dashboard (commits, agents, plugin skills, schedule); rebuild with `python3 scripts/build_dashboard.py`. Git data only, no job-board numbers |
+| `docs/dashboard.html` | Repo dashboard (commits, agents, plugin skills, schedule); (rebuild with `python3 scripts/build_dashboard.py`). Git data only, no job-board numbers |
 | `scripts/build_skills.py` | Regenerates the skills after you change `template/` |
 
 ## What is not in this repo

@@ -44,19 +44,3 @@ data = dict(updated=datetime.date.today().isoformat(), commits=commits, recent=r
 tpl = (R/"scripts/dashboard_template.html").read_text()
 (R/"docs/dashboard.html").write_text(tpl.replace("/*DATA*/null", json.dumps(data)))
 print("wrote docs/dashboard.html", data["total"], "commits,", len(skills), "skills")
-
-# screenshot of docs/dashboard.html for the README (GitHub does not run scripts in a README)
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1000, "height": 900}, color_scheme="light")
-    pg.goto("file://" + str(R/"docs/dashboard.html")); pg.wait_for_timeout(400)
-    pg.screenshot(path=str(R/"docs/dashboard.png"), full_page=True); b.close()
-md="""<!-- DASHBOARD:START -->
-[![Agent Office dashboard](docs/dashboard.png)](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
-
-Screenshot of [docs/dashboard.html](docs/dashboard.html) (repo data only). Click it for the live interactive page.
-<!-- DASHBOARD:END -->"""
-import re
-rd=(R/"README.md").read_text()
-rd=re.sub(r"<!-- DASHBOARD:START -->.*?<!-- DASHBOARD:END -->",lambda m:md,rd,flags=re.S)
-(R/"README.md").write_text(rd)
