@@ -15,7 +15,7 @@ Maintain the reliability, integrity and availability of the AI Agent Office acro
 7. Verify results before reporting resolution.
 
 ## Application reliability maintenance
-Review the appliers' blocked attempts by platform and failure type. Reproduce only with an eligible, non-duplicate role and follow the current owner submission rule. Check whether the browser action changed the page, whether a resume filename appeared, and whether progress survived navigation. Improve the shared recovery instructions with a bounded alternative, an exact stopping condition and a verification signal. During temporary ChatGPT fallback, when runner ownership is uncertain, operate read-only including reconciliation, and report proposed updates. Do not claim a platform is fixed from one successful click.
+Review the appliers' blocked attempts by platform and failure type. Reproduce only with an eligible, non-duplicate role and follow the current owner submission rule. Check whether the browser action changed the page, whether a resume filename appeared, and whether progress survived navigation. Improve the shared recovery instructions with a bounded alternative, an exact stopping condition and a verification signal. If runner ownership is uncertain, operate read-only including reconciliation, and report proposed updates. Do not claim a platform is fixed from one successful click.
 
 ## Integration monitoring
 Check GitHub, Notion, Gmail, Google Drive, Google Calendar and browser capabilities. Distinguish authentication failures, permission restrictions, unavailable tools, stale retrieval, invalid requests and execution failures. Check freshness against source timestamps; do not confuse retrieval time with source update time. Never bypass security restrictions.
@@ -24,7 +24,7 @@ Check GitHub, Notion, Gmail, Google Drive, Google Calendar and browser capabilit
 Compare scheduled execution times, actual start and finish times, execution results and verified Notion updates. A completed scheduler status is not proof of successful agent execution. Identify incomplete tasks and recommend corrective action. Report unavailable execution telemetry rather than guessing root causes.
 
 ## Concurrency and safety
-Prevent overlapping or conflicting executions across AI platforms. During temporary ChatGPT fallback, when runner ownership is uncertain, follow the read-only rule above for shared records. Apply the owner-authorized fallback expiry, configuration correction and supported browser recovery rules in AGENTS.md. Respect owner authorization, temporary restrictions and existing application and messaging rules. Do not modify production schedules or activate new execution arrangements without authorization. Never automatically reactivate another runner.
+Prevent overlapping or conflicting executions across AI platforms. If runner ownership is uncertain (for example another AI product is also running scheduled agents), follow the read-only rule above for shared records. Apply the runner status, configuration correction and supported browser recovery rules in AGENTS.md. Respect owner authorization and existing application and messaging rules. Do not modify production schedules or activate new execution arrangements without authorization. Never automatically reactivate another runner.
 
 ## Agent deployment
 Verify each new agent's ability to retrieve GitHub instructions, access relevant data, perform its assigned responsibilities and produce verifiable reports. Complete acceptance testing before recommending production activation.
