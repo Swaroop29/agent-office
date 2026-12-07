@@ -2,9 +2,22 @@
 
 A virtual office of AI agents: a manager, job hunters, appliers, a referral agent and more. Each agent has tasks on a Notion board, and the manager posts a daily stand-up.
 
-[![Agent Office dashboard](docs/dashboard.png)](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
+<!-- DASHBOARD:START -->
+**52 commits · 23 agents · 23 plugin skills · 13 cloud and 7 laptop schedules** (as of 2026-12-07). [Open the live interactive dashboard](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/dashboard.html)
 
-Click the picture for the live interactive dashboard. See also the [interactive workflow](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/workflow.html).
+| Day | Commits | |
+|---|---|---|
+| 2026-12-01 | 15 | ████████████████████ |
+| 2026-12-02 | 15 | ████████████████████ |
+| 2026-12-03 | 5 | ███████ |
+| 2026-12-04 | 11 | ███████████████ |
+| 2026-12-05 | 2 | ███ |
+| 2026-12-06 | 3 | ████ |
+| 2026-12-07 | 1 | █ |
+
+<!-- DASHBOARD:END -->
+
+See also the [interactive workflow](https://htmlpreview.github.io/?https://github.com/Swaroop29/agent-office/blob/main/docs/workflow.html).
 
 
 The repo is **agent-agnostic**. Every agent is a plain markdown instruction file, so the same file can run on Claude, ChatGPT/Codex or any other agent that can read it and reach Notion.
