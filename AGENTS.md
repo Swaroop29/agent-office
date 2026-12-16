@@ -82,7 +82,7 @@ Keep **Job openings** clean. There is no separate cleaner agent; the hunters fil
 - Log the number archived and the reasons in the stand-up.
 
 ## Messages
-- The LinkedIn outreach agent sends its fixed-template messages on its own.
+- The LinkedIn outreach agent sends its fixed-template messages on its own, but only to people who have just accepted a request. It sends nothing to a person if the LinkedIn thread with them already has an earlier message from either side, or if they accepted more than 1 month ago. Such people are still added to the **Connections** table (Outreach status Not contacted) so they are not treated as new next run. No cap on messages per run (owner decision, 17 Dec 2026).
 - Every referral message is drafted first (written into the **Draft message** field of the person's **Connections** row, Outreach status **Draft ready**) and listed in the stand-up. The owner approves once by setting Outreach status to **Approved to send** in Notion. Scheduled agents cannot read chat, so Notion is the only valid approval.
 - An agent sends a message only when the row says Approved to send, and sends exactly the text in Draft message, unedited. After sending it sets Outreach status Messaged (or Referral asked) and Last contacted. Never send for any other status. Approval covers that one message only; any follow-up is drafted and approved again.
 
