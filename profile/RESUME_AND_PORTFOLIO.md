@@ -1,7 +1,7 @@
 # Resume and portfolio rules (read before applying)
 
 ## Portfolio
-Before every application, open the owner's portfolio, https://swaroop-patil.pages.dev, and read it. It holds more detail than the resume: seven projects, GitHub repositories, achievements, writing and links. Use it to choose which projects and achievements to emphasise for the role and to answer free-text questions. Facts on the portfolio may be used like profile facts. Put the portfolio link in "website" or "portfolio" fields.
+Before every application, open the owner's portfolio, https://swaroop-patil.pages.dev, and read it. It holds more detail than the resume: ten projects, GitHub repositories, achievements, writing and links. Use it to choose which projects and achievements to emphasise for the role and to answer free-text questions. Facts on the portfolio may be used like profile facts. Put the portfolio link in "website" or "portfolio" fields.
 
 ## Base resumes (Google Drive folder "Resume")
 - UK, Ireland and the rest of Europe: **SwaroopPatilResume.pdf** (the base).
