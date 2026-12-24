@@ -60,6 +60,14 @@ class Search(unittest.TestCase):
         self.assertEqual(jobs[0]["years"], [2])
         self.assertEqual(len(failed), 1)
 
+    def test_read_ads(self):
+        data = {"jobs": [{"title": "Software Engineer", "location": {"name": "London"}, "first_published": "2026-12-20",
+                          "absolute_url": "https://example.com/1", "content": "&lt;p&gt;Hello&lt;/p&gt;"}]}
+        with mock.patch.object(feeds, "fetch", lambda url: data):
+            got = feeds.read_ads({"Good": ["greenhouse", "good"]}, ["https://example.com/1", "https://example.com/gone"])
+        self.assertEqual(got[0]["text"], "Hello")
+        self.assertIn("error", got[1])
+
     def test_config_uses_known_systems(self):
         for company, (system, board) in CONFIG["boards"].items():
             self.assertIn(system, {"greenhouse", "lever", "lever-eu", "ashby", "smartrecruiters"}, company)

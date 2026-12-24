@@ -9,6 +9,7 @@ Usage:
     python3 scripts/company_feeds.py --country UK --days 14
     python3 scripts/company_feeds.py --country Poland --place poland --place warsaw
     python3 scripts/company_feeds.py --country Ireland --json
+    python3 scripts/company_feeds.py --read LINK [LINK ...]     print the full ads
 
 "years" lists the minimum years of experience the ad mentions ("?" when none was
 found; "2 and 5" means two requirements, so read the ad). "flags" are phrases
@@ -174,9 +175,32 @@ def search(boards: dict, places: list[str], since: str, max_years: int):
     return jobs, failed
 
 
+def read_ads(boards: dict, links: list[str]) -> list[dict]:
+    """Full ads for links printed by a search. Each job has text, or error when it is gone."""
+    left, found = set(links), {}
+
+    def one(item):
+        company, (system, board) = item
+        try:
+            hits = [dict(j, company=company) for j in read_board(system, board) if j["link"] in left]
+            for j in hits:
+                if j["text"] is None:
+                    j["text"] = detail_text(j["detail"])
+            return hits
+        except Exception:  # reported below as not found
+            return []
+
+    with cf.ThreadPoolExecutor(6) as pool:
+        for hits in pool.map(one, boards.items()):
+            for j in hits:
+                found[j["link"]] = j
+    return [found.get(link) or {"link": link, "error": "not in any feed: closed, or its board could not be read"} for link in links]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--country", required=True)
+    ap.add_argument("--country")
+    ap.add_argument("--read", nargs="+", metavar="LINK", help="print the full ad for these links")
     ap.add_argument("--place", action="append", help="place name to match; needed for a country not in the config")
     ap.add_argument("--days", type=int, default=30, help="posted within this many days (default 30)")
     ap.add_argument("--max-years", type=int, default=3, help="drop ads whose lowest requirement is above this (default 3)")
@@ -184,6 +208,13 @@ def main() -> None:
     a = ap.parse_args()
 
     config = json.loads(CONFIG.read_text())
+    if a.read:
+        for j in read_ads(config["boards"], a.read):
+            print(f"=== {j['link']}")
+            print(j.get("error") or f"{j['company']} | {j['title']} | {j['location']} | posted {j['posted']}\n{j['text']}")
+        return
+    if not a.country:
+        ap.error("--country or --read is needed")
     places = a.place or config["places"].get(a.country)
     if not places:
         sys.exit(f"no places set for {a.country}: pass --place, or add it to {CONFIG.name}")

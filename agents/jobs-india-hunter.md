@@ -7,7 +7,7 @@ No browser needed. Use web search and page fetch, job-board tools (Indeed, Firec
 
 ## Company feeds (run this first, it is free)
 Run `python3 scripts/company_feeds.py --country India --days N` in the repo copy, with N = days since this country's last run. Use 30 when the run log shows no earlier run of this country that mentions "company feeds". Name "company feeds" and its count in your run log line. It reads the employers' own public job feeds listed in `board/company-feeds.json`, and spends no credits.
-- Open each result's ad text before scoring it. The years and flags it prints come from simple rules and can be wrong. For an ad page that page fetch cannot open, read the same job from the feed.
+- Read the full ads with `python3 scripts/company_feeds.py --read LINK LINK ...` (several links at once) before scoring. Do not open these links with page fetch: it waits for a permission. A job in the feed is live, so this also confirms it is open. The years and flags in the list come from simple rules and can be wrong.
 - Companies in that file need no separate careers-page check. Check the other Target companies as before.
 - If it says no board could be read, note it in the run log and carry on with the other sources.
 - When you find a relevant employer that uses Greenhouse, Lever, Ashby or SmartRecruiters, name it and its board id in the run log so the owner can add it. Do not edit the repo during a run.
