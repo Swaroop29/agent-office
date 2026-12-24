@@ -1,7 +1,8 @@
-# Personal network and job-search state stays out of git (it lives in Notion)
-data/*
 !data/.gitkeep
+# Personal network and job-search state stays out of git (it lives in Notion)
 *.csv
-*connections*
 *Connections*
+*connections*
 .env
+__pycache__/
+data/*
