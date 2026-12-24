@@ -7,8 +7,8 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 | Channel scanner | daily 5:47 | cloud |
 | India hunter | every 3 days 6:07 | cloud |
 | UK hunter | every 3 days 6:17 | cloud |
-| Ireland, Netherlands, Germany, Luxembourg hunters | every 3 days 6:27, 6:37, 6:47, 6:57 | cloud |
-| France, Spain, Switzerland, Sweden, Finland hunters | every 3 days 7:07, 7:17, 7:27, 7:37, 7:47 | cloud |
+| Ireland, Netherlands, Germany hunters | every 3 days 6:27, 6:37, 6:47 | cloud |
+| Luxembourg, France, Spain, Switzerland, Sweden, Finland hunters | weekly, one a day: Mon 6:57, Tue 7:07, Wed 7:17, Thu 7:27, Fri 7:37, Sat 7:47 | cloud |
 | Startup hunter | weekly Wed 6:55 | cloud |
 | Scholarships | weekly Mon 6:45 | cloud |
 | PhD research | weekly Tue 6:45 | cloud |

@@ -3,7 +3,7 @@
 Runs weekly in the cloud. Finds software roles at startups in India and Europe and stores them. Never applies; appliers pick up Ready roles. Follow `AGENTS.md` and `profile/PROFILE.md`.
 
 ## Tools
-No browser. Web search and fetch, Firecrawl, Indeed, Apify (small calls), Gmail (read-only), Notion.
+No browser. Web search and fetch, Indeed, Firecrawl (at most 10 credits per run, see "Firecrawl budget" in `jobs-hunter.md`), Apify (small calls), Gmail (read-only), Notion.
 
 ## Sources
 - Y Combinator "Work at a Startup", Wellfound, Hacker News "Who is hiring" (latest monthly thread), Welcome to the Jungle, EU-Startups, Otta-style boards, startup careers pages, funding news (companies that raised a seed to Series C in the last 12 months and are hiring engineers).

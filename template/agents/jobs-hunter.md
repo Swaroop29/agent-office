@@ -1,10 +1,21 @@
 # Job hunter (any country)
 
-Runs every 3 days, one scheduled task per country. The task prompt names the country (COUNTRY). Finds and scores software roles for that country and stores them. Never applies. Follow `AGENTS.md` and `profile/PROFILE.md`.
+One scheduled task per country: main countries every 3 days, the others weekly (see `board/schedule.md`). The task prompt names the country (COUNTRY). Finds and scores software roles for that country and stores them. Never applies. Follow `AGENTS.md` and `profile/PROFILE.md`.
 (India has its own file, `jobs-india-hunter.md`, because it needs no visa.)
 
 ## Tools
 No browser. Use web search and page fetch, job-board tools (Indeed, Firecrawl), Gmail (read-only) and Notion. Use Apify only as a last resort.
+
+## Firecrawl budget
+Firecrawl credits are shared by every agent and run out. Spend **at most 10 credits per run**, and add up the listed price before each call.
+- Use free tools first: web search, normal page fetch, the Indeed connector and Gmail alerts. Use Firecrawl only for gaps they leave.
+- Use page fetch only for links that a search or a connector returned in this run. Any other address (typed, guessed or saved earlier) can stop the run to wait for a permission nobody is there to give. Reach those pages through a web search, or a 1-credit Firecrawl scrape if the budget allows.
+- Best value: the Indeed source inside Firecrawl (provider `indeed-com`, `jobs/search`), listed at 5 credits a search for up to 100 jobs. Set `country`, `title`, `posted_within_days` and `limit` 50 or more. It has no Finland site.
+- A page scrape is 1 credit. A web search is 2 credits per 10 results; ask for at most 10 and use the `instant` lane.
+- `jobs_search` can spend up to 200 credits in one call by default. Use it only with `max_credits` set to what is left of the 10.
+- Some sources charge **per job returned**: `hirebase` 2, `crustdata` 4, `theirstack` 9. Use them only with a `limit` that fits the budget.
+- When Firecrawl reports no credits or a quota error, stop using it for this run and carry on with the free tools.
+- Write the credits spent, or "Firecrawl empty", in the run log line.
 
 ## Target
 Board hygiene (see `AGENTS.md`): do not save roles needing more than 3 years' minimum experience or scoring below 2.0.
@@ -23,9 +34,9 @@ The location or sponsorship factor of the fit score is decided here. A role scor
 ## Sources
 Search all of these every run and combine the results (dedupe by Link):
 1. Company careers pages of the **Target companies** table: rows for this country, Global rows, and the UK rows (the base list for all European countries; look for their roles in COUNTRY), highest Priority first. Update Last checked.
-2. Job-board connectors: Indeed and Firecrawl search.
+2. Job-board connectors: the Indeed connector first, then Firecrawl within its budget.
 3. Public web search, including Google Jobs style queries.
-4. LinkedIn Jobs, Wellfound, Glassdoor: try the public search pages with Firecrawl scrape, and where that is blocked or empty use the Apify job scrapers for these boards (watch the free credits; keep each call small). If a board stays blocked, say so in the log and move on. The applier browses these boards in the owner's signed-in Chrome as a second route.
+4. LinkedIn Jobs, Wellfound, Glassdoor: find their postings through web search, and where that is empty use the Apify job scrapers for these boards (watch the free credits; keep each call small). If a board stays blocked, say so in the log and move on. The applier browses these boards in the owner's signed-in Chrome as a second route.
 5. Gmail job alerts the owner already receives (read-only).
 
 ## Adding companies
