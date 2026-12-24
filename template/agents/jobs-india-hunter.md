@@ -5,9 +5,16 @@ Runs every 3 days. Finds and scores software roles in India and stores them. Nev
 ## Tools
 No browser needed. Use web search and page fetch, job-board tools (Indeed, Firecrawl), Gmail (read-only) and Notion. Use Apify only as a last resort.
 
+## Company feeds (run this first, it is free)
+Run `python3 scripts/company_feeds.py --country India --days N` in the repo copy, with N = days since this country's last run. Use 30 when the run log shows no earlier run of this country that mentions "company feeds". Name "company feeds" and its count in your run log line. It reads the employers' own public job feeds listed in `board/company-feeds.json`, and spends no credits.
+- Open each result's ad text before scoring it. The years and flags it prints come from simple rules and can be wrong. For an ad page that page fetch cannot open, read the same job from the feed.
+- Companies in that file need no separate careers-page check. Check the other Target companies as before.
+- If it says no board could be read, note it in the run log and carry on with the other sources.
+- When you find a relevant employer that uses Greenhouse, Lever, Ashby or SmartRecruiters, name it and its board id in the run log so the owner can add it. Do not edit the repo during a run.
+
 ## Firecrawl budget
 Firecrawl credits are shared by every agent and run out. Spend **at most 10 credits per run**, and add up the listed price before each call.
-- Use free tools first: web search, normal page fetch, the Indeed connector and Gmail alerts. Use Firecrawl only for gaps they leave.
+- Use free tools first: the company feeds, web search, normal page fetch, the Indeed connector and Gmail alerts. Use Firecrawl only for gaps they leave.
 - Use page fetch only for links that a search or a connector returned in this run. Any other address (typed, guessed or saved earlier) can stop the run to wait for a permission nobody is there to give. Reach those pages through a web search, or a 1-credit Firecrawl scrape if the budget allows.
 - Best value: the Indeed source inside Firecrawl (provider `indeed-com`, `jobs/search`), listed at 5 credits a search for up to 100 jobs. Set `country`, `title`, `posted_within_days` and `limit` 50 or more. It has no Finland site.
 - A page scrape is 1 credit. A web search is 2 credits per 10 results; ask for at most 10 and use the `instant` lane.
