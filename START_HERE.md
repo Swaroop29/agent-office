@@ -36,10 +36,12 @@ Show what you understood in a short table and ask them to correct it. Go on only
 1. **Notion:** create the page **AI Agent Office** and the tables and pages in `template/board/notion-schema.md`, with those exact names. Skip Scholarships, PhD openings and Opportunities unless they want them. No Notion? Use a private spreadsheet with the same columns, and say which features will be missing.
 2. **Profile page (private):** save the answers from step 2 there. Never put them in this repo or any public place.
 3. **Resumes:** one base resume per type of role or region, in their own storage. Tailor wording and order only; never add a skill, date, employer or number the person did not give.
-4. **Instructions:** if they want scheduled agents, copy `template/` into a **private** repo of their own and follow `template/SETUP.md`. If not, read the `template/` files directly and keep their changes on a Notion page called **My agent rules**, which wins over the template where the two differ.
+4. **My agent rules (private Notion page):** every change you make for this person in step 5 goes here. It wins over the template wherever the two differ.
+
+They need no GitHub account and no copy of this repo. Agents read the instructions from `template/` here each time, and everything about the person from their Notion. Offer a copy only if they ask for one ("Your own copy" in `template/SETUP.md`).
 
 ## 5. Change the rules to fit their field
-The template was written for software jobs. Before searching, rewrite these for this person and show them the result:
+The template was written for software jobs. Before searching, write this person's version of each item below on **My agent rules** (don't try to edit this repo) and show them the result:
 - **Target roles** in `template/agents/jobs-hunter.md`: their titles, level and years, not the software titles listed there.
 - **Fit score** in `template/AGENTS.md`: keep the idea (skills, experience, level, field, location or sponsorship), but use what matters in their field. A required licence they don't have means the role does not fit.
 - **Sponsorship:** their countries and situation. Remove it if they need none.
@@ -55,7 +57,7 @@ The hard-coded India files (`jobs-india-hunter.md`, `jobs-india-applier.md`) are
 4. Check that the confirmation arrived, then update the board. Only now move to the level of independence they chose in step 2.
 
 ## 7. Keep it running
-If the product can schedule tasks, offer to schedule the hunter, the inbox watch and the manager first (`template/board/schedule.md`). If it can't, tell them what to say next time, for example: "Read my AI Agent Office page in Notion and continue my job search."
+If the product can schedule tasks, offer to schedule the hunter, the inbox watch and the manager first (`template/board/schedule.md`), using the prompt in `template/runners/claude.md`. Run each one by hand once and check that it could open the web files and both Notion pages. If the product can't schedule tasks, tell them what to say next time, for example: "Read my AI Agent Office page in Notion and continue my job search."
 
 **Create the dashboard without being asked.** Do it at the end of this step, even if no tasks are scheduled yet, and tell the person it is ready and private to them.
 - **On Claude:** publish the control panel by following `template/dashboard/README.md`.
