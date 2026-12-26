@@ -57,6 +57,8 @@ The hard-coded India files (`jobs-india-hunter.md`, `jobs-india-applier.md`) are
 ## 7. Keep it running
 If the product can schedule tasks, offer to schedule the hunter, the inbox watch and the manager first (`template/board/schedule.md`). If it can't, tell them what to say next time, for example: "Read my AI Agent Office page in Notion and continue my job search."
 
+**Dashboard with switches (Claude only):** once the scheduled tasks exist, offer to publish a private control panel that turns each agent on or off. Follow `template/dashboard/README.md`. On other products, use their own schedule screen.
+
 ## Rules that always apply
 - Be truthful on every form. Right to work, sponsorship, experience and qualifications must match what the person told you.
 - The person makes personal declarations: criminal record, health, NDAs, signatures, conflicts of interest. Ask; never guess.

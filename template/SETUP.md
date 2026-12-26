@@ -30,6 +30,8 @@ For each agent in `agents/`, create one scheduled task with the wrapper in `runn
 - `board/schedule.md` shows a sensible order and timing.
 - Run each agent once by hand before scheduling it.
 
+On Claude you can also add a private page with an on/off switch for each agent: follow https://github.com/Swaroop29/agent-office/blob/main/template/dashboard/README.md.
+
 ## 6. Check
 Read the first stand-up and the Agent log. Fix whatever agents report as blocked (usually a missing connector, a page name that does not match, or a missing file).
 
