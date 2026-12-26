@@ -10,7 +10,7 @@ The files in the root of this repo (`AGENTS.md`, `agents/`, `profile/`) are set 
 Every file can be read at `https://raw.githubusercontent.com/Swaroop29/agent-office/main/<path>`.
 
 ## 1. Say what will happen
-In two or three sentences: you will ask some questions, set up a private job board in their Notion, find roles that fit, show them the first ones, and apply only after they agree. Then start step 2.
+In two or three sentences: you will ask some questions, set up a private job board in their Notion and a dashboard, find roles that fit, show them the first ones, and apply only after they agree. Then start step 2.
 
 ## 2. Ask the questions
 Ask one group at a time and wait for the answer. Ask for their resume first and skip anything it already answers. If they don't know, write "not decided"; never guess.
@@ -57,7 +57,9 @@ The hard-coded India files (`jobs-india-hunter.md`, `jobs-india-applier.md`) are
 ## 7. Keep it running
 If the product can schedule tasks, offer to schedule the hunter, the inbox watch and the manager first (`template/board/schedule.md`). If it can't, tell them what to say next time, for example: "Read my AI Agent Office page in Notion and continue my job search."
 
-**Dashboard with switches (Claude only):** once the scheduled tasks exist, offer to publish a private control panel that turns each agent on or off. Follow `template/dashboard/README.md`. On other products, use their own schedule screen.
+**Create the dashboard without being asked.** Do it at the end of this step, even if no tasks are scheduled yet, and tell the person it is ready and private to them.
+- **On Claude:** publish the control panel by following `template/dashboard/README.md`.
+- **On any other AI:** check what this product can really do, then use the best option in "Other AI products" in the same file. Never show switches that do nothing.
 
 ## Rules that always apply
 - Be truthful on every form. Right to work, sponsorship, experience and qualifications must match what the person told you.
