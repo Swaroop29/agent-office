@@ -27,7 +27,7 @@ In **Job openings**, rows with Country = COUNTRY and Status = Ready. Up to 5 per
 5. Pay and notice questions: follow "How to answer pay questions" on the private Notion page "Profile". Notice period is immediate. Expected CTC: research the typical range online for the role, company and location and choose a sensible figure within it using your knowledge of his background (usually near the middle). Never write any figure from the Profile page into the repo, the Agent log or a public place. If something else is missing (cover letter, an unanswerable question), set Blocked as in "When blocked" in `AGENTS.md` (save the URL and progress in Notion) and move on.
 6. Re-check every field and submit only fully completed forms.
 7. Confirm a success page or email, then set Applied. If it cannot be confirmed, set Unconfirmed.
-8. Label the confirmation email Work/companiesApplied and mark it Important. Never send, delete or archive email.
+8. Label the confirmation email Work/companiesApplied and mark it Important. At the end of the run, check Gmail for each role applied to and label any confirmation that arrived late; if none came, say so in the run log. Never send, delete or archive email.
 
 ## Finish
 Add a line to **Agent log**. Report Applied, Unconfirmed and Blocked roles with links, plus, for each Blocked role, what the owner must do and the saved resume link.

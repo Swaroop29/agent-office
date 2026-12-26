@@ -7,6 +7,8 @@ description: "Set up Agent Office: create the Notion board (AI Agent Office page
 
 # Setup guide
 
+Prefer to be guided? Give your AI agent https://raw.githubusercontent.com/Swaroop29/agent-office/main/START_HERE.md and say "follow this". It asks the questions, adapts the rules to your profession and does most of the steps below.
+
 About an hour. You need: a GitHub account, a Notion workspace, and an AI product that can run scheduled tasks and use Notion (Claude or ChatGPT/Codex). For job applications you also need Gmail and Google Drive connectors and a browser the agent can control.
 
 ## 1. Make your copy
