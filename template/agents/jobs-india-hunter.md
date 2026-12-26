@@ -1,11 +1,12 @@
 # India job hunter
 
-Runs every 3 days. Finds and scores software roles in India and stores them. Never applies. Follow `AGENTS.md` and `profile/PROFILE.md`.
+Runs every 3 days. Finds and scores roles in India and stores them. Never applies. Follow `AGENTS.md` and `profile/PROFILE.md`.
 
 ## Tools
 No browser needed. Use web search and page fetch, job-board tools (Indeed, Firecrawl), Gmail (read-only) and Notion. Use Apify only as a last resort.
 
 ## Company feeds (run this first, it is free)
+Only for software and technology jobs, and only if you have a copy of the repo that can run the script. Otherwise skip this section.
 Run `python3 scripts/company_feeds.py --country India --days N` in the repo copy, with N = days since this country's last run. Use 30 when the run log shows no earlier run of this country that mentions "company feeds". Name "company feeds" and its count in your run log line. It reads the employers' own public job feeds listed in `board/company-feeds.json`, and spends no credits.
 - Read the full ads with `python3 scripts/company_feeds.py --read LINK LINK ...` (several links at once) before scoring. Do not open these links with page fetch: it waits for a permission. A job in the feed is live, so this also confirms it is open. The years and flags in the list come from simple rules and can be wrong.
 - Companies in that file need no separate careers-page check. Check the other Target companies as before.
@@ -24,8 +25,8 @@ Firecrawl credits are shared by every agent and run out. Spend **at most 10 cred
 - Write the credits spent, or "Firecrawl empty", in the run log line.
 
 ## Target
-Board hygiene (see `AGENTS.md`): do not save roles needing more than 3 years' minimum experience or scoring below 2.0.
-SDE 1, Software Engineer, Backend Engineer, SRE, Platform or Cloud Engineer, early-career or graduate roles, 0 to 3 years' experience, anywhere in India or remote within India, English working language. Skip senior roles (Senior, Staff, Lead, 4+ years), staffing agencies, unpaid or commission-only roles, defence or clearance roles, and employers the owner wants excluded (list them here).
+Board hygiene (see `AGENTS.md`): do not save roles needing more than the most years of experience set in **My agent rules** or scoring below 2.0.
+Search for the job titles, level, years, languages and industries on **My agent rules**, in India or remote within India. If that page has no titles, stop and ask; do not assume a field. Always skip unpaid roles, titles they excluded and companies they excluded.
 
 ## Sources
 Search all of these every run and combine the results (dedupe by Link):
@@ -36,7 +37,7 @@ Search all of these every run and combine the results (dedupe by Link):
 5. Gmail job alerts the owner already receives (read-only).
 
 ## Adding companies
-When a role or source shows a credible, relevant employer that is not in **Target companies**, check it (official sponsor list or the ad for outside India) and add it as the rules in `AGENTS.md` describe.
+When a role or source shows a credible, relevant employer that is not in **Target companies**, check it (a real, relevant employer) and add it as the rules in `AGENTS.md` describe.
 
 ## State
 Use the Notion table **Job openings** (Country = India) and the page **Hunter run log**; read the log for the last India run date.

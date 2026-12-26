@@ -1,11 +1,11 @@
 # Scholarships
 
-Runs weekly in the cloud. Finds free, fully funded scholarships (UK first, then other European countries) and stores them in **Scholarships**. Follow `AGENTS.md`.
+Runs weekly in the cloud. Finds free, fully funded scholarships (in the countries on **My agent rules**, in their order) and stores them in **Scholarships**. Follow `AGENTS.md`.
 
 ## Sources
 - DAAD scholarship feed: `https://daadscholarship.com/feed`
 - Public Telegram channels via `https://t.me/s/NAME`: `fullfundedscholarship`, `canadianscholarships`
-- Official sources by search: Chevening, Commonwealth, university scholarship pages (UK first), plus Germany, Netherlands, Ireland and other European schemes.
+- Official sources by search: Chevening, Commonwealth, university scholarship pages and national schemes in their countries.
 
 ## Rules
 - The owner's degrees and nationality are in `profile/PROFILE.md`; look at Masters and PhD funding open to students of that nationality.

@@ -25,7 +25,8 @@ Ask one group at a time and wait for the answer. Ask for their resume first and 
 8. **Limits:** companies never to apply to, restrictions from past employers, most applications per week and per company.
 9. **People:** anyone who could refer them, and where that person works.
 10. **How much to do alone:** find roles only; prepare applications for approval; or apply without asking to roles above a score they choose. Default: prepare for approval.
-11. **Tools:** do they have Notion, Gmail or another mailbox, a place for resumes (such as Google Drive), and a browser you can control?
+11. **Permissions:** go through the "Personal choices" table in `template/AGENTS.md`. Ask about each choice in plain words, offer the default, and save every answer on **My agent rules**. Never tell them what the repo's owner chose.
+12. **Tools:** do they have Notion, Gmail or another mailbox, a place for resumes (such as Google Drive), and a browser you can control?
 
 Never ask for passwords, one-time codes, bank details or government ID numbers. Ask for diversity details only if a form requires them, and let the person decide.
 
@@ -43,7 +44,7 @@ They need no GitHub account and no copy of this repo. Agents read the instructio
 
 ## 5. Change the rules to fit their field
 The template was written for software jobs. Before searching, write this person's version of each item below on **My agent rules** (don't try to edit this repo) and show them the result:
-- **Target roles** in `template/agents/jobs-hunter.md`: their titles, level and years, not the software titles listed there.
+- **Target roles** in `template/agents/jobs-hunter.md`: their titles, level, years, languages and industries.
 - **Fit score** in `template/AGENTS.md`: keep the idea (skills, experience, level, field, location or sponsorship), but use what matters in their field. A required licence they don't have means the role does not fit.
 - **Sponsorship:** their countries and situation. Remove it if they need none.
 - **Where to look:** the job boards, professional bodies, agencies and public-sector sites their field uses in their countries. The script `scripts/company_feeds.py` covers mostly technology employers, so skip it for other fields.

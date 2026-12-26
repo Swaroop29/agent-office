@@ -3,7 +3,7 @@
 ## Portfolio
 No portfolio? Skip the portfolio steps here and in the agent files, and leave optional portfolio fields empty. If a form requires one, mark the role Blocked.
 
-Before every application, open the owner's portfolio, <YOUR_PORTFOLIO_URL>, and read it. Use it to choose which projects and achievements to emphasise and to answer free-text questions. Put the portfolio link in "website" or "portfolio" fields.
+Before every application, open the portfolio linked on the Profile page and read it. Use it to choose which projects and achievements to emphasise and to answer free-text questions. Put the portfolio link in "website" or "portfolio" fields.
 
 ## Base resumes (Google Drive folder "Resume")
 - <Region A, e.g. UK and Europe>: **<BaseResumeName>.pdf** (the base).
