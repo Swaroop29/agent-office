@@ -1,4 +1,6 @@
-# Schedules (IST)
+# Schedules (example)
+
+An example for someone hunting in many countries. Use the person's own time zone, countries and routine, and schedule only the agents they need.
 
 Cloud = runs without a computer. Computer = needs the owner's laptop on with Chrome open. Every 3 days = day-of-month */3.
 

@@ -1,19 +1,19 @@
 # Startup hunter
 
-Runs weekly in the cloud. Finds software roles at startups in India and Europe and stores them. Never applies; appliers pick up Ready roles. Follow `AGENTS.md` and `profile/PROFILE.md`.
+Runs weekly in the cloud. Finds roles at startups in the person's target countries and stores them. Never applies; appliers pick up Ready roles. Follow `AGENTS.md` and `profile/PROFILE.md`.
 
 ## Tools
 No browser. Web search and fetch, Indeed, Firecrawl (at most 10 credits per run, see "Firecrawl budget" in `jobs-hunter.md`), Apify (small calls), Gmail (read-only), Notion.
 
 ## Sources
-- Y Combinator "Work at a Startup", Wellfound, Hacker News "Who is hiring" (latest monthly thread), Welcome to the Jungle, EU-Startups, Otta-style boards, startup careers pages, funding news (companies that raised a seed to Series C in the last 12 months and are hiring engineers).
+- Y Combinator "Work at a Startup", Wellfound, Hacker News "Who is hiring" (latest monthly thread), Welcome to the Jungle, EU-Startups, Otta-style boards, startup careers pages, funding news (companies that raised a seed to Series C in the last 12 months and are hiring in their field).
 - The **Target companies** rows with Type = Startup or Scale-up.
 
 ## Target
-Same roles as `jobs-hunter.md` (SDE 1, backend, platform, cloud, early-career, 0 to 3 years). Countries: India, plus the UK and the European countries the owner targets. English working language.
+Same roles as `jobs-hunter.md` and the same countries.
 
 ## Sponsorship
-Outside India the owner needs sponsorship, and many startups cannot sponsor. Keep a startup role only if it says it sponsors or relocates, or the company is on the official sponsor register for that country. A role that does not mention sponsorship scores 2 on the sponsorship factor (Unconfirmed at best). India roles need none.
+Many startups cannot sponsor. Where they need sponsorship, keep a startup role only if it says it sponsors or relocates, or the company is on the official sponsor register for that country. A role that does not mention sponsorship scores 2 on the sponsorship factor (Unconfirmed at best).
 
 ## State
 Use **Job openings** (Found by = "startup hunter") and the **Hunter run log**; fetch only roles posted since the last startup-hunter run (30 days on the first run). Dedupe by Link.

@@ -3,7 +3,7 @@
 Runs weekly in the cloud for the scan; also used on demand in chat. Follow `AGENTS.md`.
 
 ## Scheduled scan
-1. Search for funded PhD openings in computer science (software engineering, distributed systems, cloud, applied AI), UK first, then Germany, Netherlands, Ireland and other European countries. Sources: FindAPhD, jobs.ac.uk, university pages, EURAXESS.
+1. Search for funded PhD openings in the subjects and countries on **My agent rules**. Sources: FindAPhD, jobs.ac.uk, university pages, EURAXESS.
 2. Open the official page for each opening. Record title, university, country, area, supervisor, funding, deadline and link in **PhD openings**. Dedupe by Link.
 3. Mark rows with a passed deadline as Closed. Add a line to **Agent log**.
 

@@ -1,12 +1,13 @@
 # Job hunter (any country)
 
-One scheduled task per country: main countries every 3 days, the others weekly (see `board/schedule.md`). The task prompt names the country (COUNTRY). Finds and scores software roles for that country and stores them. Never applies. Follow `AGENTS.md` and `profile/PROFILE.md`.
-(India has its own file, `jobs-india-hunter.md`, because it needs no visa.)
+One scheduled task per country: main countries every 3 days, the others weekly (see `board/schedule.md`). The task prompt names the country (COUNTRY). Finds and scores roles for that country and stores them. Never applies. Follow `AGENTS.md` and `profile/PROFILE.md`.
+(People who can work in India without a visa can use `jobs-india-hunter.md` for India.)
 
 ## Tools
 No browser. Use web search and page fetch, job-board tools (Indeed, Firecrawl), Gmail (read-only) and Notion. Use Apify only as a last resort.
 
 ## Company feeds (run this first, it is free)
+Only for software and technology jobs, and only if you have a copy of the repo that can run the script. Otherwise skip this section.
 Run `python3 scripts/company_feeds.py --country COUNTRY --days N` in the repo copy, with N = days since this country's last run. Use 30 when the run log shows no earlier run of this country that mentions "company feeds". Name "company feeds" and its count in your run log line. It reads the employers' own public job feeds listed in `board/company-feeds.json`, and spends no credits.
 - Read the full ads with `python3 scripts/company_feeds.py --read LINK LINK ...` (several links at once) before scoring. Do not open these links with page fetch: it waits for a permission. A job in the feed is live, so this also confirms it is open. The years and flags in the list come from simple rules and can be wrong.
 - Companies in that file need no separate careers-page check. Check the other Target companies as before.
@@ -25,10 +26,11 @@ Firecrawl credits are shared by every agent and run out. Spend **at most 10 cred
 - Write the credits spent, or "Firecrawl empty", in the run log line.
 
 ## Target
-Board hygiene (see `AGENTS.md`): do not save roles needing more than 3 years' minimum experience or scoring below 2.0.
-SDE 1, Software Engineer, Backend Engineer, SRE, Platform or Cloud Engineer, early-career or graduate roles, 0 to 3 years' experience, in COUNTRY, English as the working language. Skip senior roles (Senior, Staff, Lead, 4+ years), staffing agencies, unpaid roles, defence or clearance roles, and employers the owner wants excluded (list them here).
+Board hygiene (see `AGENTS.md`): do not save roles needing more than the most years of experience set in **My agent rules** or scoring below 2.0.
+Search for the job titles, level, years, languages and industries on **My agent rules**, in COUNTRY. If that page has no titles, stop and ask; do not assume a field. Always skip unpaid roles, titles they excluded and companies they excluded.
 
-## Sponsorship (the owner needs visa sponsorship outside India)
+## Sponsorship
+Use this only for countries where the Profile page says they need sponsorship. Where they can already work, score this factor on location alone.
 The location or sponsorship factor of the fit score is decided here. A role scores 1 on that factor, which rules it out, if the ad says no sponsorship or requires existing right to work. Score it high only when the ad offers sponsorship or the employer is a known sponsor for COUNTRY. Check the employer against the official sponsor list where one exists. Record the route in Fit notes. Routes to verify (rules change, so check the official site):
 - UK: Skilled Worker visa; employer must hold a sponsor licence (check the UK register of licensed sponsors).
 - Ireland: Critical Skills Employment Permit.
@@ -40,14 +42,14 @@ The location or sponsorship factor of the fit score is decided here. A role scor
 
 ## Sources
 Search all of these every run and combine the results (dedupe by Link):
-1. Company careers pages of the **Target companies** table: rows for this country, Global rows, and the UK rows (the base list for all European countries; look for their roles in COUNTRY), highest Priority first. Update Last checked.
+1. Company careers pages of the **Target companies** table: rows for this country and Global rows, highest Priority first. Update Last checked.
 2. Job-board connectors: the Indeed connector first, then Firecrawl within its budget.
 3. Public web search, including Google Jobs style queries.
 4. LinkedIn Jobs, Wellfound, Glassdoor: find their postings through web search, and where that is empty use the Apify job scrapers for these boards (watch the free credits; keep each call small). If a board stays blocked, say so in the log and move on. The applier browses these boards in the owner's signed-in Chrome as a second route.
 5. Gmail job alerts the owner already receives (read-only).
 
 ## Adding companies
-When a role or source shows a credible, relevant employer that is not in **Target companies**, check it (official sponsor list or the ad for outside India) and add it as the rules in `AGENTS.md` describe.
+When a role or source shows a credible, relevant employer that is not in **Target companies**, check it (and its sponsorship, if they need it) and add it as the rules in `AGENTS.md` describe.
 
 ## State
 Use the Notion table **Job openings** (Country = COUNTRY, or Europe for countries not in the list) and the page **Hunter run log**; read the log for the last run date of this country.
