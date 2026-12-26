@@ -31,6 +31,8 @@ Connect Notion, Google Drive and Gmail to your AI product. Add Firecrawl or Apif
 ## 4. Upload your resumes
 Create a Drive folder **Resume** with your base resumes (use the same names on your Profile page). Tailored copies go in **Resume/Tailored**.
 
+No portfolio? Your AI agent can make a one-page website from your resume: https://github.com/Swaroop29/agent-office/blob/main/template/portfolio.md
+
 ## 5. Schedule the agents
 For each agent you want, create one scheduled task with the prompt in `runners/claude.md` (it works for ChatGPT too).
 - Start with: manager, one country hunter, the matching applier.
