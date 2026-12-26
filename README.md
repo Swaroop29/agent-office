@@ -23,6 +23,7 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 | `board/` | Notion board layout, status values and the schedule |
 | `profile/PROFILE.md` | Public career facts used for fit scoring and applications |
 | `runners/` | Thin per-product wrappers that say "read `agents/X.md` and follow it" |
+| `template/dashboard/` | Optional private control panel for Claude: an on/off switch and model picker for each scheduled agent |
 | `data/` | Local scratch only; git-ignored, never committed |
 | `template/` | Clean copy for other people: no personal profile; source of the installable skills |
 | `plugins/agent-office/skills/` | Installable skills, generated from `template/` (do not edit by hand) |
