@@ -1,5 +1,7 @@
 # Shared rules for every agent
 
+> **Not working for Swaroop Patil?** Stop here and follow `START_HERE.md` instead. This file, `agents/` and `profile/` are his setup. His own scheduled tasks and chats carry on below.
+
 These rules apply to every file in `agents/`. They are the same whichever AI product runs the agent.
 
 ## Runner status (owner update, 7 Dec 2026 IST)

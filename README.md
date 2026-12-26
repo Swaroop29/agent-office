@@ -16,6 +16,7 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 
 | Path | What it holds |
 |---|---|
+| `START_HERE.md` | For everyone else: what an AI agent asks and sets up for a new person, in any profession |
 | `AGENTS.md` | Shared rules every agent follows (read this first) |
 | `CLAUDE.md` | One line pointing Claude at `AGENTS.md` |
 | `agents/` | One self-contained instruction file per agent |
@@ -43,6 +44,8 @@ Your LinkedIn connections, outreach status, job-search state, run logs, emails, 
 Scheduling, connectors and browser control differ by product. Check that the new product can reach Notion, Gmail and (for appliers) a browser before moving an agent over.
 
 ## Want your own?
+**Quickest way, for any profession:** give your AI agent this repo link and say "Read START_HERE.md and set this up for me". It asks about your work, countries, right to work and limits, creates your private Notion board, and shows you roles before it applies to anything.
+
 The `template/` folder is a clean copy with no personal profile, visa assumptions or resume names, plus `template/SETUP.md`, a step-by-step setup guide. Licence: MIT.
 
 ### Install the agents as skills (any AI agent)
