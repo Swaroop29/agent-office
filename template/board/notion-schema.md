@@ -24,6 +24,7 @@ Name, Type (Hackathon, Event, Company program, Workshop, Open source), Organiser
 - **Hunter run log**: one line per hunter run (date, fetched, added, Ready, Unconfirmed).
 - **Stand-ups**: one entry per day from the manager.
 - **Profile** (private): contact details and anything not in `profile/PROFILE.md`.
+- **My agent rules** (private): the person's own job titles, countries, scoring, limits and permissions. Wins over the instruction files.
 
 ## Personal referrers (database)
 Name, Company, Role or team, How I know them, Contact, Ready to refer (Yes, Maybe, No), Last asked, Notes. Filled in by the owner; agents read it and update Last asked.

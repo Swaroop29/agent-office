@@ -130,7 +130,7 @@ def build(out: Path) -> None:
     (d / "board").mkdir(parents=True)
     (d / "profile").mkdir()
     setup = (TEMPLATE / "SETUP.md").read_text()
-    note = """> **Installed as a skill?** You do not need to copy the repo. Skip the repo steps in section 1 and section 5's raw URLs. Put your public career facts (what `profile/PROFILE.md` would hold) and resume notes on your private Notion page "Profile". The board layout, schedule and profile templates are in this skill's folder (`board/`, `profile/`). Then schedule each `office-...` skill in your AI product, for example with the prompt "Run the office-manager skill".
+    note = """> **Installed as a skill?** Skip section 5's prompt with web links. The board layout, schedule and profile templates are in this skill's folder (`board/`, `profile/`). Then schedule each `office-...` skill in your AI product, for example with the prompt "Run the office-manager skill".
 
 """
     (d / "SKILL.md").write_text(frontmatter(

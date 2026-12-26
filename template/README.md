@@ -30,4 +30,4 @@ Your LinkedIn connections, outreach status, job-search state, run logs, emails, 
 Scheduling, connectors and browser control differ by product. Check that the new product can reach Notion, Gmail and (for appliers) a browser before moving an agent over.
 
 ## Start here
-Read `SETUP.md` and fill in `profile/PROFILE.md` and `profile/RESUME_AND_PORTFOLIO.md`. Licence: MIT.
+Read `SETUP.md`. You don't need GitHub or a copy of this repo: your details go on private Notion pages. Licence: MIT.
