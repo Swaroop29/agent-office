@@ -19,6 +19,7 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 | Manager stand-up | daily 7:41 | cloud |
 | LinkedIn outreach (+ accepted connections) | daily 11:00 | computer (existing task) |
 | Referral agent | daily 9:03 | computer |
+| Finish queue | daily 10:43 | computer |
 | India applier | every 3 days 10:03 | computer |
 | UK applier | every 3 days 11:03 | computer |
 | Ireland, Netherlands, Germany, Luxembourg, France, Spain, Switzerland, Sweden, Finland appliers | every 3 days, one per hour 12:03 to 20:03 | computer |
@@ -28,3 +29,4 @@ Cloud = runs without a computer. Computer = needs the owner's laptop on with Chr
 Chat-only agents (no schedule, started by the owner): open source, code brush-up, system design, personal projects.
 
 | Closing session | on demand | owner says "closing session"; interactive |
+| Account session | on demand | owner says he is free to create accounts; see `agents/finish-queue.md` |
