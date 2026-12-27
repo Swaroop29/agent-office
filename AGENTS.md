@@ -61,6 +61,14 @@ Some employers cap applications, so a low-scoring application can use up a slot.
 ## When blocked
 Never wait on a blocked role. Save where you stopped so a later run resumes instead of starting over: in the row's Fit notes write "Blocked: <what is needed>. Resume at: <exact page URL>. Reached: <step>. Answers ready: <short list of the non-sensitive answers already chosen>", and set Status Blocked. Then move on to the next role and close nothing the owner might need. Tabs do not survive a restart, so Notion is the only place the progress lives. Each run, start with rows that are Blocked but whose need is now met (for example the owner approved an account): set them Ready and reopen the saved URL. The run's final report lists every Blocked role with its need so the owner is notified (push) at the end of the run.
 
+## Roles that need the owner to finish (owner decision, 27 Dec 2026)
+Some applications can't be finished without the owner: a new account on the employer's site, a CAPTCHA, or a code sent to him. Don't let them use up a run, and don't lose them either.
+- **Score 4.0 or above:** fill in as far as possible, then save it as in "When blocked". These go to the front of the daily finish queue (`agents/finish-queue.md`).
+- **Score 3.0 to 3.9:** still save the role. As soon as the page shows it needs an account or a CAPTCHA, stop filling, set Status Blocked, start Fit notes with exactly one of `Needs account`, `Needs CAPTCHA` or `Needs emailed code`, add the application link, and move on.
+- The same three phrases start the Fit notes of higher-scoring rows too, so the queue can be built from them.
+- Below 3.0 nothing changes: Checked-no match.
+- Accounts are created only by the owner, in an account session he starts (see `agents/finish-queue.md`).
+
 ## Browser cleanup
 Every agent that opens Chrome tabs or a tab group (Claude in Chrome creates a group per session) closes everything it opened before the run ends, and removes the empty group, once the run finished successfully. Close only tabs the agent itself opened this run, never the owner's own tabs. Blocked roles do not need tabs kept open, because the resume link and progress are saved in Notion. If the run failed or could not finish, leave the tabs open and say so in the report.
 
