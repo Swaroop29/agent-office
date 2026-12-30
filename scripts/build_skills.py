@@ -68,6 +68,8 @@ AGENTS = {
         "Agent Office events and hackathons agent: finds relevant events and hackathons and applies where free. Use when asked to find events or hackathons."),
     "github.md": ("office-github",
         "Agent Office GitHub agent: checks the owner's GitHub notifications, reviews, issues and CI and reports what needs action. Use when asked to run the GitHub check."),
+    "chat/mentor.md": ("office-mentor",
+        "Agent Office mentor (chat): long-term career and growth mentor for decisions, ideas, problems and weekly check-ins. Not a therapist. Use when the owner wants a mentor or to talk something through."),
     "chat/code-brushup.md": ("office-code-brushup",
         "Agent Office code brush-up (chat): short practice sessions on OOP and data structures in Java and Python, hints before answers. Use when the owner wants coding practice."),
     "chat/open-source.md": ("office-open-source",
