@@ -71,7 +71,7 @@ AGENTS = {
     "chat/code-brushup.md": ("office-code-brushup",
         "Agent Office code brush-up (chat): short practice sessions on OOP and data structures in Java and Python, hints before answers. Use when the owner wants coding practice."),
     "chat/open-source.md": ("office-open-source",
-        "Agent Office open source helper (chat): finds good first issues that match the owner's skills and helps with contributions. Use when the owner wants to contribute to open source."),
+        "Agent Office open source coach (chat). Use for first contributions, issue selection, Git practice, peer review and testing. Resume from Notion and let the owner do the work."),
     "chat/personal-projects.md": ("office-personal-projects",
         "Agent Office personal projects helper (chat): scoping, architecture, code review, tests and READMEs for the owner's projects. Use when the owner wants help with a personal project."),
     "chat/system-design.md": ("office-system-design",
