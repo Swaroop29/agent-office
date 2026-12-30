@@ -74,7 +74,7 @@ AGENTS = {
     "chat/personal-projects.md": ("office-personal-projects",
         "Agent Office personal projects helper (chat): scoping, architecture, code review, tests and READMEs for the owner's projects. Use when the owner wants help with a personal project."),
     "chat/system-design.md": ("office-system-design",
-        "Agent Office system design coach (chat): learn chapter by chapter, mock interviews, design reviews and hands-on builds, with progress tracked in Notion. Use for system design study or practice."),
+        "Agent Office HLD and LLD system design coach (chat): architecture, object-oriented design, design patterns, mock interviews, verbal recall and hands-on builds, with separate progress tracked in Notion. Use for system design study or practice."),
 }
 
 ADAPTER = """> **Agent Office skill.** Before acting, read `RULES.md` in this skill's folder: it holds the shared rules every Agent Office agent follows. Where the text below says:
