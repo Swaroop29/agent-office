@@ -1,0 +1,167 @@
+<title>Agent Office Control</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--fg:#1b1b1a;--mute:#6b6a64;--line:#e4e2da;--accent:#b34a24;--on:#2f8f5b;--off:#b9b7ad;--warn:#946011}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--panel:#201f1e;--fg:#f0eee8;--mute:#9b988f;--line:#33312e;--accent:#e87a52;--on:#4cc283;--off:#55534d;--warn:#e0a84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161615;--panel:#201f1e;--fg:#f0eee8;--mute:#9b988f;--line:#33312e;--accent:#e87a52;--on:#4cc283;--off:#55534d;--warn:#e0a84a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:960px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:18px;margin:34px 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sub,.note{color:var(--mute);margin:0}
+.note{font-size:13px;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:inherit;text-decoration:none;min-width:0}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:16px}
+.card span{color:var(--mute);font-size:13px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1;min-width:160px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--fg);font:inherit}
+button,select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:400}
+.chips button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.task .nm{font-weight:600;overflow-wrap:anywhere}
+.task.off .nm{color:var(--mute)}
+.task .meta{grid-column:2/4;color:var(--mute);font-size:13px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.tag.fail{color:var(--warn)}
+.sw{position:relative;width:46px;height:26px;border-radius:999px;border:0;background:var(--off);padding:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--on)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.sw:disabled{opacity:.5;cursor:wait}
+.msg{padding:12px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.msg.err{border-color:var(--warn);color:var(--warn)}
+#toast{position:fixed;bottom:0;left:50%;margin-bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (max-width:480px){.task{grid-template-columns:auto minmax(0,1fr)}.task select{grid-column:2;justify-self:start;max-width:100%}.task .meta{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<!-- SETTINGS: the only part to change. Leave a list empty to hide that section.
+     Never put phone numbers, emails, pay or passwords here. -->
+<script type="application/json" id="settings">
+{
+  "namePrefix": "Agent Office:",
+  "chat": [
+    {"title": "Continue my job search", "text": "Pick up where we left off", "prompt": "Read my AI Agent Office page in Notion and continue my job search."},
+    {"title": "What needs me?", "text": "Roles waiting for an answer", "prompt": "Read my AI Agent Office page in Notion and list what is blocked or waiting for me, most urgent first."},
+    {"title": "Interview prep", "text": "Practise for a role on my board", "prompt": "Read my AI Agent Office page in Notion and help me prepare for my next interview."}
+  ],
+  "boards": [
+    {"title": "Job openings", "url": ""},
+    {"title": "Connections", "url": ""},
+    {"title": "Target companies", "url": ""},
+    {"title": "Stand-ups", "url": ""}
+  ],
+  "models": [
+    {"id": "claude-sonnet-5-6", "name": "Sonnet 5.6"},
+    {"id": "claude-opus-5-6", "name": "Opus 5.6"},
+    {"id": "claude-haiku-5-5", "name": "Haiku 5.5"}
+  ]
+}
+</script>
+
+<main>
+<h1>Agent Office Control</h1>
+<p class="sub">Turn your agents on or off, choose the Claude model each one uses, and open your boards.</p>
+
+<h2>Scheduled agents <span class="chips" id="chips"></span></h2>
+<div class="bar"><input id="q" type="search" placeholder="Filter agents" aria-label="Filter agents"><button id="reload">Refresh</button></div>
+<div id="tasks"><div class="msg">Allow the Claude Code Remote connector to load your scheduled tasks.</div></div>
+<p class="note">This shows every scheduled task on your Claude account, not only the job agents. Turning one off pauses it; nothing is deleted.</p>
+
+<section id="chatBox"><h2>Start a chat</h2><div class="grid" id="chat"></div></section>
+<section id="boardBox"><h2>Boards</h2><div class="grid" id="boards"></div></section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var SERVER="Claude Code Remote";
+var CFG=JSON.parse(document.getElementById("settings").textContent);
+var MODELS=CFG.models||[],PREFIX=CFG.namePrefix||"";
+var tasks=[],filter="all",mcp=null;
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},3500)}
+function card(box,title,text,url){var a=el("a","card");a.href=url;a.target="_blank";a.rel="noopener";a.append(el("b",null,title));if(text)a.append(el("span",null,text));box.append(a)}
+
+(CFG.chat||[]).forEach(function(c){card($("chat"),c.title,c.text,"https://claude.ai/new?q="+encodeURIComponent(c.prompt))});
+(CFG.boards||[]).forEach(function(b){if(/^https:\/\//.test(b.url||""))card($("boards"),b.title,"",b.url)});
+$("chatBox").hidden=!$("chat").children.length;
+$("boardBox").hidden=!$("boards").children.length;
+
+function label(t){var n=t.name||"Untitled task";return PREFIX&&n.indexOf(PREFIX)===0?n.slice(PREFIX.length).trim():n}
+function bound(t){return !!(t.bound_device||t.bound_device_uuid)}
+function reminder(t){return t.created_kind==="ROUTINE_CREATED_KIND_REMINDER"||!!t.run_once_at}
+function when(t){if(!t.enabled)return "Paused";var d=new Date(t.next_run_at||NaN);
+ return isNaN(d)?"On":"Next run "+d.toLocaleString([], {weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+
+function chips(){
+ var c=$("chips");c.textContent="";
+ [["all","All"],["on","On"],["off","Off"],["rem","One-time"]].forEach(function(f){
+  var b=el("button",null,f[1]);b.setAttribute("aria-pressed",String(filter===f[0]));
+  b.onclick=function(){filter=f[0];chips();render()};c.append(b)})}
+function render(){
+ var q=$("q").value.toLowerCase(),box=$("tasks");box.textContent="";
+ if(!tasks.length){box.append(el("div","msg","No scheduled tasks yet. Ask Claude to set up your agents, then press Refresh."));return}
+ var list=tasks.filter(function(t){
+  if(filter==="rem"?!reminder(t):filter!=="all"&&reminder(t))return false;
+  if(filter==="on"&&!t.enabled||filter==="off"&&t.enabled)return false;
+  return label(t).toLowerCase().indexOf(q)>-1});
+ if(!list.length){box.append(el("div","msg","Nothing matches this filter."));return}
+ list.forEach(function(t){
+  var r=el("div","task"+(t.enabled?"":" off"));
+  var sw=el("button","sw");sw.setAttribute("role","switch");sw.setAttribute("aria-checked",String(!!t.enabled));sw.setAttribute("aria-label",label(t));
+  sw.onclick=function(){setEnabled(t,sw)};
+  var sel=el("select");sel.setAttribute("aria-label","Model for "+label(t));
+  var cur=(t.derived_state&&t.derived_state.model)||"";
+  if(!MODELS.some(function(m){return m.id===cur})){var o=el("option",null,cur||"Default model");o.value=cur;sel.append(o)}
+  MODELS.forEach(function(m){var o=el("option",null,m.name);o.value=m.id;sel.append(o)});sel.value=cur;
+  if(bound(t)||t.persist_session||reminder(t)){sel.disabled=true;sel.title="The model can't be changed for this one"}
+  else sel.onchange=function(){setModel(t,sel,cur)};
+  var meta=el("div","meta");meta.append(el("span",null,when(t)));
+  if(bound(t))meta.append(el("span","tag","needs your computer"));
+  if(t.last_run&&/FAILED/.test(t.last_run.status||""))meta.append(el("span","tag fail","last run failed"));
+  r.append(sw,el("div","nm",label(t)),sel,meta);box.append(r)})}
+
+function errMsg(e){switch(e&&e.code){
+ case "not_in_manifest":case "consent_required":case "not_granted":return "This page isn't allowed to use Claude Code Remote. Allow it from the page's permissions, then press Refresh.";
+ case "blocked_by_policy":case "approval_required":return "Your organisation doesn't allow this from a page. Change it in Claude instead.";
+ case "needs_reauth":return "Reconnect Claude Code Remote in Settings, Connectors.";
+ case "server_not_connected":return "Claude Code Remote isn't available on this account, so the switches can't load.";
+ case "server_unavailable":return "Claude didn't answer. Press Refresh to see the current state.";
+ default:return (e&&e.message)||"Something went wrong. Press Refresh to see the current state."}}
+function show(m,err){var b=$("tasks");b.textContent="";b.append(el("div","msg"+(err?" err":""),m))}
+function setEnabled(t,sw){
+ var want=!t.enabled;sw.disabled=true;
+ mcp.callTool(SERVER,"update_trigger",{trigger_id:t.id,enabled:want}).then(function(){
+  t.enabled=want;toast(label(t)+(want?" is on":" is paused"));render()
+ }).catch(function(e){sw.disabled=false;toast(errMsg(e))})}
+function setModel(t,sel,prev){
+ sel.disabled=true;
+ mcp.callTool(SERVER,"update_trigger",{trigger_id:t.id,model:sel.value}).then(function(){
+  t.derived_state=t.derived_state||{};t.derived_state.model=sel.value;toast(label(t)+" now uses "+sel.options[sel.selectedIndex].text);render()
+ }).catch(function(e){sel.value=prev;sel.disabled=false;toast(errMsg(e))})}
+function load(){
+ show("Loading your scheduled tasks…");var all=[];
+ function page(cur){
+  var inp={limit:50};if(cur)inp.cursor=cur;
+  return mcp.callTool(SERVER,"list_triggers",inp,{cache:false}).then(function(r){
+   var p=r.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){throw {message:"Claude sent a reply this page can't read."}}}
+   p=p||{};all=all.concat(p.data||[]);
+   if(p.has_more&&p.next_cursor&&all.length<300)return page(p.next_cursor)})}
+ page().then(function(){tasks=all;chips();render()}).catch(function(e){show(errMsg(e),true)})}
+$("q").oninput=function(){if(tasks.length)render()};
+$("reload").onclick=function(){if(mcp)load()};
+var none="The switches only work when you open this page on claude.ai or in the Claude app.";
+if(window.claude&&claude.use)claude.use("mcp").then(function(m){if(!m){show(none,true);return}mcp=m;load()}).catch(function(){show(none,true)});
+else show(none,true);
+})();
+</script>

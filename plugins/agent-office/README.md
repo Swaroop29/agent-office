@@ -2,6 +2,13 @@
 
 A virtual office of AI job-search agents that keep their state on your Notion board. Start with the `office-setup` skill.
 
+## Example prompts
+
+- "Set up Agent Office."
+- "Run the office-jobs-hunter skill. COUNTRY = Germany"
+- "Check my inbox for application updates and update my job board."
+- "Coach me on designing a URL shortener."
+
 ## Privacy
 
 Last updated: 30 December 2026.

@@ -10,7 +10,7 @@ Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode and many other agents):
 
 Plus two extra skills:
     office-rules   the shared rules on their own
-    office-setup   the setup guide, with the board, schedule and profile templates
+    office-setup   the setup guide, with the board, schedule, profile and control panel templates
 
 Every skill folder is self-contained, so it works when copied on its own.
 
@@ -129,19 +129,19 @@ def build(out: Path) -> None:
     d = out / "office-setup"
     (d / "board").mkdir(parents=True)
     (d / "profile").mkdir()
-    setup = (TEMPLATE / "SETUP.md").read_text()
-    note = """> **Installed as a skill?** Skip section 5's prompt with web links. The board layout, schedule and profile templates are in this skill's folder (`board/`, `profile/`). Then schedule each `office-...` skill in your AI product, for example with the prompt "Run the office-manager skill".
-
-"""
+    # SETUP_SKILL.md is self-contained: an installed skill must not load
+    # instructions from the web.
+    setup = (TEMPLATE / "SETUP_SKILL.md").read_text()
     (d / "SKILL.md").write_text(frontmatter(
         "office-setup",
         "Set up Agent Office: create the Notion board (AI Agent Office page, Job openings, Connections and the other tables), the private Profile page, connectors and schedules. Use when installing Agent Office or when an office-* skill reports a missing Notion page or table.",
-    ) + note + setup)
+    ) + setup)
     (d / "RULES.md").write_text(rules)
     for f in (TEMPLATE / "board").glob("*.md"):
         shutil.copy(f, d / "board" / f.name)
     for f in (TEMPLATE / "profile").glob("*.md"):
         shutil.copy(f, d / "profile" / f.name)
+    shutil.copytree(TEMPLATE / "dashboard", d / "dashboard")
 
 
 def same_tree(a: Path, b: Path) -> bool:
