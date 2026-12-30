@@ -34,7 +34,7 @@ For each agent you want, create one scheduled task with a prompt such as "Run th
 - `board/schedule.md` shows a sensible order and timing.
 - Run each agent once by hand before scheduling it.
 
-Also create a private control panel by following `dashboard/README.md` in this skill's folder.
+Optional: keep a **Dashboard** section at the top of the **AI Agent Office** page, with links to the boards, the list of agents, when each one runs, and where to switch scheduled tasks on or off.
 
 ## 6. Check
 Read the first stand-up and the Agent log. Fix whatever agents report as blocked (usually a missing connector, a page name that does not match, or a missing file).

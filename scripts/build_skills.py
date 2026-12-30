@@ -10,7 +10,7 @@ Codex, Gemini CLI, GitHub Copilot, Cursor, OpenCode and many other agents):
 
 Plus two extra skills:
     office-rules   the shared rules on their own
-    office-setup   the setup guide, with the board, schedule, profile and control panel templates
+    office-setup   the setup guide, with the board, schedule and profile templates
 
 Every skill folder is self-contained, so it works when copied on its own.
 
@@ -141,7 +141,6 @@ def build(out: Path) -> None:
         shutil.copy(f, d / "board" / f.name)
     for f in (TEMPLATE / "profile").glob("*.md"):
         shutil.copy(f, d / "profile" / f.name)
-    shutil.copytree(TEMPLATE / "dashboard", d / "dashboard")
 
 
 def same_tree(a: Path, b: Path) -> bool:
