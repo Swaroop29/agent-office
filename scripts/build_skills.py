@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import filecmp
+import re
 import shutil
 import sys
 import tempfile
@@ -93,6 +94,13 @@ def frontmatter(name: str, description: str) -> str:
     return f'---\nname: {name}\ndescription: "{desc}"\n---\n\n'
 
 
+def plugin_text(text: str) -> str:
+    """Drop steps that run repo scripts: the installed plugin ships no code."""
+    text = re.sub(r"## Company feeds.*?(?=^## )", "", text, flags=re.S | re.M)
+    text = text.replace("the company feeds, web search", "web search")
+    return text
+
+
 def build(out: Path) -> None:
     rules = (TEMPLATE / "AGENTS.md").read_text()
     if out.exists():
@@ -108,7 +116,7 @@ def build(out: Path) -> None:
         names.add(name)
         d = out / name
         d.mkdir()
-        (d / "SKILL.md").write_text(frontmatter(name, desc) + ADAPTER + src.read_text())
+        (d / "SKILL.md").write_text(frontmatter(name, desc) + ADAPTER + plugin_text(src.read_text()))
         (d / "RULES.md").write_text(rules)
 
     # Any agent file not listed above is a mistake: fail loudly so it gets a skill.

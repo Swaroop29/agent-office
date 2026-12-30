@@ -27,6 +27,7 @@ Agent Office is a set of instructions (skills) that your AI assistant follows. I
 
 **What can be sent elsewhere:**
 - Application details and resumes to employers, job sites and their application systems
+- Profile details to event organisers, competitions and scholarship providers when registering or applying
 - Emails and messages to recruiters or contacts
 - Calendar events for confirmed interviews
 
