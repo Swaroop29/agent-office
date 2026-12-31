@@ -14,7 +14,7 @@ The repo is **agent-agnostic**. Every agent is a plain markdown instruction file
 | `board/` | Notion board layout, status values and the schedule |
 | `profile/PROFILE.md` | Public career facts used for fit scoring and applications |
 | `runners/` | Thin per-product wrappers that say "read `agents/X.md` and follow it" |
-| `dashboard/` | Private dashboard made during setup: on Claude, an on/off switch and model picker for each scheduled agent; on other AI products, whatever they allow |
+| `dashboard/` | Private dashboard made during setup: on Claude, on/off switches for each scheduled agent, each agent type and all at once, plus a model picker; on other AI products, whatever they allow |
 | `portfolio.md` | How the AI agent offers, builds and updates a one-page portfolio website |
 | `data/` | Local scratch only; git-ignored, never committed |
 

@@ -35,6 +35,14 @@ button:hover{border-color:var(--accent)}
 .sw[aria-checked="true"]{background:var(--on)}
 .sw[aria-checked="true"]::after{transform:translateX(20px)}
 .sw:disabled{opacity:.5;cursor:wait}
+.master{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.main{border-bottom:1px solid var(--line)}
+.row div{flex:1;min-width:0}
+.row b{display:block}
+.row span{color:var(--mute);font-size:13px}
+.row span.ask{color:var(--warn)}
 .msg{padding:12px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
 .msg.err{border-color:var(--warn);color:var(--warn)}
 #toast{position:fixed;bottom:0;left:50%;margin-bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -48,6 +56,13 @@ button:hover{border-color:var(--accent)}
 <script type="application/json" id="settings">
 {
   "namePrefix": "Agent Office:",
+  "groups": [
+    {"name": "Hunters", "match": ["hunter", "scanner", "roles watch"]},
+    {"name": "Outreach and inbox", "match": ["referral", "inbox", "mail"]},
+    {"name": "Appliers", "match": ["applier", "finish queue"]},
+    {"name": "Manager and assistant", "match": ["manager", "stand-up", "assistant", "closing"]},
+    {"name": "Learning and opportunities", "match": ["interview", "github", "system design", "brush", "open source", "events", "hackathon", "scholarship", "phd", "program", "competition"]}
+  ],
   "chat": [
     {"title": "Continue my job search", "text": "Pick up where we left off", "prompt": "Read my AI Agent Office page in Notion and continue my job search."},
     {"title": "What needs me?", "text": "Roles waiting for an answer", "prompt": "Read my AI Agent Office page in Notion and list what is blocked or waiting for me, most urgent first."},
@@ -69,7 +84,10 @@ button:hover{border-color:var(--accent)}
 
 <main>
 <h1>Agent Office Control</h1>
-<p class="sub">Turn your agents on or off, choose the Claude model each one uses, and open your boards.</p>
+<p class="sub">Turn agents on or off one at a time, by type or all at once, choose the Claude model each one uses, and open your boards.</p>
+
+<section id="masterBox" hidden><h2>Main switches</h2><div class="master" id="master"></div>
+<p class="note">Off pauses every repeating task in that row. On brings back the ones these switches paused. A run already in progress finishes, and one-time reminders are left alone.</p></section>
 
 <h2>Scheduled agents <span class="chips" id="chips"></span></h2>
 <div class="bar"><input id="q" type="search" placeholder="Filter agents" aria-label="Filter agents"><button id="reload">Refresh</button></div>
@@ -86,7 +104,10 @@ button:hover{border-color:var(--accent)}
 var SERVER="Claude Code Remote";
 var CFG=JSON.parse(document.getElementById("settings").textContent);
 var MODELS=CFG.models||[],PREFIX=CFG.namePrefix||"";
-var tasks=[],filter="all",mcp=null;
+var tasks=[],filter="all",mcp=null,busy=false,confirming=null;
+var GROUPS=CFG.groups||[],KEY="office-paused-by-switch",paused={};
+try{paused=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){paused={}}
+function savePaused(){try{localStorage.setItem(KEY,JSON.stringify(paused))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},3500)}
@@ -103,12 +124,51 @@ function reminder(t){return t.created_kind==="ROUTINE_CREATED_KIND_REMINDER"||!!
 function when(t){if(!t.enabled)return "Paused";var d=new Date(t.next_run_at||NaN);
  return isNaN(d)?"On":"Next run "+d.toLocaleString([], {weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
 
+function groupOf(t){var n=label(t).toLowerCase();
+ for(var i=0;i<GROUPS.length;i++)if((GROUPS[i].match||[]).some(function(m){return n.indexOf(m.toLowerCase())>-1}))return GROUPS[i].name;
+ return "Other"}
+function agents(name){return tasks.filter(function(t){return !reminder(t)&&(name===null||groupOf(t)===name)})}
+function masterRow(name){
+ var all=agents(name);if(!all.length)return;
+ var on=all.filter(function(t){return t.enabled}).length,title=name===null?"All agents":name;
+ var r=el("div","row"+(name===null?" main":"")),d=el("div"),sw=el("button","sw");
+ d.append(el("b",null,title));
+ var ask=confirming&&confirming.name===name;
+ d.append(el("span",ask?"ask":null,ask?"Tap again to turn on all "+all.length+", including ones you paused yourself":on+" of "+all.length+" on"));
+ sw.setAttribute("role","switch");sw.setAttribute("aria-checked",String(on>0));sw.setAttribute("aria-label",title);
+ sw.disabled=busy;sw.onclick=function(){flip(name)};
+ r.append(d,sw);$("master").append(r)}
+function masters(){
+ $("master").textContent="";$("masterBox").hidden=!agents(null).length;
+ masterRow(null);
+ GROUPS.map(function(g){return g.name}).concat("Other").forEach(masterRow)}
+function flip(name){
+ if(busy)return;
+ var all=agents(name),running=all.filter(function(t){return t.enabled}),want=!running.length;
+ var list=running;
+ if(want){
+  list=all.filter(function(t){return paused[t.id]});
+  if(!list.length){
+   if(!confirming||confirming.name!==name){confirming={name:name};masters();return}
+   list=all}
+ }
+ confirming=null;busy=true;render();
+ var failed=0,last=null;
+ list.reduce(function(chain,t){return chain.then(function(){
+  return mcp.callTool(SERVER,"update_trigger",{trigger_id:t.id,enabled:want}).then(function(){
+   t.enabled=want;if(want)delete paused[t.id];else paused[t.id]=1;savePaused()
+  }).catch(function(e){failed++;last=e})})},Promise.resolve()).then(function(){
+   busy=false;render();
+   toast(failed?failed+" of "+list.length+" didn't change. "+errMsg(last):list.length+(want?" turned on":" paused"));
+   if(!failed)load(true)})}
+
 function chips(){
  var c=$("chips");c.textContent="";
  [["all","All"],["on","On"],["off","Off"],["rem","One-time"]].forEach(function(f){
   var b=el("button",null,f[1]);b.setAttribute("aria-pressed",String(filter===f[0]));
   b.onclick=function(){filter=f[0];chips();render()};c.append(b)})}
 function render(){
+ masters();
  var q=$("q").value.toLowerCase(),box=$("tasks");box.textContent="";
  if(!tasks.length){box.append(el("div","msg","No scheduled tasks yet. Ask Claude to set up your agents, then press Refresh."));return}
  var list=tasks.filter(function(t){
@@ -119,7 +179,7 @@ function render(){
  list.forEach(function(t){
   var r=el("div","task"+(t.enabled?"":" off"));
   var sw=el("button","sw");sw.setAttribute("role","switch");sw.setAttribute("aria-checked",String(!!t.enabled));sw.setAttribute("aria-label",label(t));
-  sw.onclick=function(){setEnabled(t,sw)};
+  sw.disabled=busy;sw.onclick=function(){setEnabled(t,sw)};
   var sel=el("select");sel.setAttribute("aria-label","Model for "+label(t));
   var cur=(t.derived_state&&t.derived_state.model)||"";
   if(!MODELS.some(function(m){return m.id===cur})){var o=el("option",null,cur||"Default model");o.value=cur;sel.append(o)}
@@ -142,24 +202,24 @@ function show(m,err){var b=$("tasks");b.textContent="";b.append(el("div","msg"+(
 function setEnabled(t,sw){
  var want=!t.enabled;sw.disabled=true;
  mcp.callTool(SERVER,"update_trigger",{trigger_id:t.id,enabled:want}).then(function(){
-  t.enabled=want;toast(label(t)+(want?" is on":" is paused"));render()
+  t.enabled=want;delete paused[t.id];savePaused();confirming=null;toast(label(t)+(want?" is on":" is paused"));render()
  }).catch(function(e){sw.disabled=false;toast(errMsg(e))})}
 function setModel(t,sel,prev){
  sel.disabled=true;
  mcp.callTool(SERVER,"update_trigger",{trigger_id:t.id,model:sel.value}).then(function(){
   t.derived_state=t.derived_state||{};t.derived_state.model=sel.value;toast(label(t)+" now uses "+sel.options[sel.selectedIndex].text);render()
  }).catch(function(e){sel.value=prev;sel.disabled=false;toast(errMsg(e))})}
-function load(){
- show("Loading your scheduled tasks…");var all=[];
+function load(quiet){
+ if(!quiet)show("Loading your scheduled tasks…");var all=[];
  function page(cur){
   var inp={limit:50};if(cur)inp.cursor=cur;
   return mcp.callTool(SERVER,"list_triggers",inp,{cache:false}).then(function(r){
    var p=r.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){throw {message:"Claude sent a reply this page can't read."}}}
    p=p||{};all=all.concat(p.data||[]);
    if(p.has_more&&p.next_cursor&&all.length<300)return page(p.next_cursor)})}
- page().then(function(){tasks=all;chips();render()}).catch(function(e){show(errMsg(e),true)})}
+ page().then(function(){tasks=all;chips();render()}).catch(function(e){if(quiet)toast(errMsg(e));else{tasks=[];masters();show(errMsg(e),true)}})}
 $("q").oninput=function(){if(tasks.length)render()};
-$("reload").onclick=function(){if(mcp)load()};
+$("reload").onclick=function(){if(mcp&&!busy){confirming=null;load()}};
 var none="The switches only work when you open this page on claude.ai or in the Claude app.";
 if(window.claude&&claude.use)claude.use("mcp").then(function(m){if(!m){show(none,true);return}mcp=m;load()}).catch(function(){show(none,true)});
 else show(none,true);
