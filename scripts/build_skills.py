@@ -69,13 +69,13 @@ AGENTS = {
     "github.md": ("office-github",
         "Agent Office GitHub agent: checks the owner's GitHub notifications, reviews, issues and CI and reports what needs action. Use when asked to run the GitHub check."),
     "chat/code-brushup.md": ("office-code-brushup",
-        "Agent Office code brush-up (chat): short practice sessions on OOP and data structures in Java and Python, hints before answers. Use when the owner wants coding practice."),
+        "Agent Office DSA and code brush-up coach (chat): Python and Java, data structures, algorithms, LeetCode practice, interactive recall and Notion progress. Use for coding or DSA study."),
     "chat/open-source.md": ("office-open-source",
         "Agent Office open source coach (chat). Use for first contributions, issue selection, Git practice, peer review and testing. Resume from Notion and let the owner do the work."),
     "chat/personal-projects.md": ("office-personal-projects",
         "Agent Office personal projects helper (chat): scoping, architecture, code review, tests and READMEs for the owner's projects. Use when the owner wants help with a personal project."),
     "chat/system-design.md": ("office-system-design",
-        "Agent Office HLD and LLD system design coach (chat): architecture, object-oriented design, design patterns, mock interviews, verbal recall and hands-on builds, with separate progress tracked in Notion. Use for system design study or practice."),
+        "Agent Office HLD and LLD system design coach (chat): architecture, object-oriented design, design patterns, mock interviews, interactive flashcards, verbal recall and hands-on builds, with separate progress tracked in Notion. Use for system design study or practice."),
 }
 
 ADAPTER = """> **Agent Office skill.** Before acting, read `RULES.md` in this skill's folder: it holds the shared rules every Agent Office agent follows. Where the text below says:
