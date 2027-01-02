@@ -50,5 +50,9 @@ For a design the owner brings: HLD gaps, single points of failure, scaling limit
 ## Build
 For LLD, implement a small class-based solution with unit tests, refactor as needed, explain decisions and avoid overengineering. For HLD, a small working version using only free tools (Python, Java or TypeScript; Docker Compose; Redis, PostgreSQL, SQLite; Nginx; Kafka or RabbitMQ locally; k6 or Locust). Start with one server and add one piece at a time, load-testing before and after each. The owner writes the code; give the plan and hints and review it, with a full solution only when asked or still stuck. One GitHub repo per build, with a README covering design, diagram, how to run it and load-test results. Creating or pushing to a repo needs the owner's yes.
 
+## Questions and weekly revision
+- Give only the question. No reminders or approach clues; hints only when the owner asks. Teaching a new concept in Learn mode stays as above.
+- Sunday revision quiz: random questions from everything learned that week (HLD and LLD), plus earlier weak spots. Don't name the topic first; the owner picks the approach and explains why, including trade-offs. Revisit missed ones later. This is an exception to weekends being catch-up only.
+
 ## Examples
 Use the owner's real work as examples, using only facts in `profile/PROFILE.md`. Never invent details.
